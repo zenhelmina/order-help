@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topik Tambahan · Bukan Ramalan</title>
+<meta name="description" content="Form topik tambahan untuk ebook Life Blueprint yang sudah kamu terima. 电子书追加主题表单。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kertas: #F7F1E6; --kartu: #FFFCF6; --tinta: #2B2118; --pudar: #6B5A47; --garis: #E4D8C4;
+    --aksen: #7A1E16; --aksen-muda: #F4E4DF; --hijau: #3F6B3A; --hijau-muda: #E6EFE2; --kuning-muda: #F6EDD6;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--kertas); color: var(--tinta); }
+  body { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .wadah { max-width: 560px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; margin-bottom: 18px; }
+  .merek { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--aksen); font-weight: 600; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 28px; margin: 6px 0; line-height: 1.2; }
+  .sub { color: var(--pudar); margin: 0 auto; max-width: 430px; font-size: 15px; }
+  /* progres */
+  .progres { display: flex; gap: 6px; margin: 18px 0 4px; }
+  .progres span { flex: 1; height: 5px; border-radius: 3px; background: var(--garis); transition: background .2s; }
+  .progres span.aktif { background: var(--aksen); }
+  .label-langkah { font-size: 13px; color: var(--pudar); text-align: right; }
+  .kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: var(--radius); padding: 22px 20px; margin-top: 12px;
+           box-shadow: 0 1px 2px rgba(43,33,24,.04), 0 8px 24px -16px rgba(43,33,24,.18); }
+  h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 600; margin: 0 0 4px; }
+  .ket { color: var(--pudar); font-size: 14px; margin: 0 0 6px; }
+  label, .judul-field { display: block; font-weight: 500; font-size: 14px; margin: 16px 0 6px; }
+  .ops { font-weight: 400; color: var(--pudar); }
+  .bantu { font-size: 13px; color: var(--pudar); margin-top: 5px; }
+  input, textarea, select { width: 100%; font: inherit; color: var(--tinta); background: #fff; border: 1.5px solid var(--garis);
+    border-radius: 10px; padding: 12px 14px; transition: border-color .15s, box-shadow .15s; min-width: 0; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B5A47' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--aksen); box-shadow: 0 0 0 3px var(--aksen-muda); }
+  .salah-isi { border-color: var(--aksen) !important; }
+  textarea { min-height: 90px; resize: vertical; }
+  .baris { display: grid; gap: 8px; }
+  .b3 { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+  .b2 { grid-template-columns: 1fr 1fr; }
+  .segmen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pil { position: relative; margin: 0; font-weight: 400; }
+  .pil input { position: absolute; opacity: 0; pointer-events: none; }
+  .pil span { display: block; padding: 12px 14px; border: 1.5px solid var(--garis); border-radius: 12px; background: #fff;
+    cursor: pointer; transition: all .15s; font-size: 15px; height: 100%; }
+  .pil span b { display: block; font-weight: 600; }
+  .pil span small { display: block; color: var(--pudar); font-size: 13px; line-height: 1.4; margin-top: 2px; }
+  .pil input:checked + span { border-color: var(--aksen); background: var(--aksen-muda); }
+  .pil input:focus-visible + span { box-shadow: 0 0 0 3px var(--aksen-muda); }
+  .info { border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+  .info.kuning { background: var(--kuning-muda); color: #5c430e; }
+  .info.hijau { background: var(--hijau-muda); color: var(--hijau); }
+  .info.merah { background: var(--aksen-muda); color: var(--aksen); }
+  .info b { font-weight: 600; }
+  /* topik urut */
+  .topik { display: grid; gap: 10px; margin-top: 8px; }
+  .topik button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--tinta);
+    background: #fff; border: 1.5px solid var(--garis); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all .15s; }
+  .topik button .no { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.5px dashed var(--garis);
+    display: grid; place-items: center; font-weight: 600; font-size: 14px; color: var(--pudar); }
+  .topik button.dipilih { border-color: var(--aksen); background: var(--aksen-muda); }
+  .topik button.dipilih .no { background: var(--aksen); border: 0; color: #fff; }
+  .topik button.lewat .no { background: var(--garis); border: 0; color: var(--pudar); }
+  .reset { background: none; border: 0; color: var(--pudar); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 4px 0; }
+  /* ringkasan */
+  .ringkas { border: 1px solid var(--garis); border-radius: 12px; background: #fff; margin-top: 10px; }
+  .ringkas div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--garis); font-size: 14px; }
+  .ringkas div:first-child { border-top: 0; }
+  .ringkas dt { color: var(--pudar); }
+  .ringkas dd { margin: 0; font-weight: 500; word-break: break-word; }
+  .ringkas .penting dd { color: var(--aksen); font-weight: 600; }
+  .centang { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; cursor: pointer; }
+  .centang input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--aksen); }
+  /* tombol */
+  .aksi { display: flex; gap: 10px; margin-top: 22px; }
+  .tombol { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 16px 'Lora', Georgia, serif;
+    color: #fff; background: var(--aksen); border: 0; border-radius: 12px; padding: 14px 18px; cursor: pointer; min-height: 50px; }
+  .tombol.garis { background: transparent; color: var(--aksen); border: 1.5px solid var(--aksen); flex: 0 0 auto; padding: 14px 16px; }
+  .tombol[disabled] { opacity: .6; cursor: default; }
+  .putar { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%;
+    animation: putar .8s linear infinite; display: none; }
+  .memuat .putar { display: inline-block; }
+  @keyframes putar { to { transform: rotate(360deg); } }
+  .pesan { border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 14px; display: none; background: var(--aksen-muda); color: var(--aksen); }
+  .pesan.tampil { display: block; }
+  .tautan { color: var(--pudar); font-size: 14px; text-underline-offset: 3px; }
+  .tersembunyi { display: none !important; }
+  .sukses { text-align: center; }
+  .lingkar { width: 64px; height: 64px; border-radius: 50%; background: var(--hijau-muda); display: grid; place-items: center; margin: 4px auto 14px; }
+  footer { text-align: center; color: var(--pudar); font-size: 12px; margin-top: 28px; }
+  .madu { position: absolute; left: -9999px; }
+  @media (max-width: 360px) { .b3 { grid-template-columns: 1fr 1fr; } .b3 select:last-child { grid-column: span 2; } .segmen { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .bahasa-ui { display: flex; justify-content: center; gap: 4px; margin: 0 auto 14px; background: var(--kartu); border: 1px solid var(--garis);
+    border-radius: 999px; padding: 3px; width: max-content; }
+  .bahasa-ui button { font: 500 13px 'Lora', Georgia, serif; color: var(--pudar); background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 32px; }
+  .bahasa-ui button.aktif { background: var(--aksen); color: #fff; }
+  html[lang=zh] body { font-family: 'Lora', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', Georgia, serif; }
+  html[lang=zh] h1, html[lang=zh] h2 { font-family: 'Playfair Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Georgia, serif; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div class="wadah">
+  <div class="bahasa-ui" role="group" aria-label="Bahasa / 语言">
+    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="zh">中文</button>
+  </div>
+  <header>
+    <div class="merek">Bukan Ramalan</div>
+    <h1 data-i="judul"></h1>
+    <p class="sub" data-i="sub"></p>
+  </header>
+
+  <div id="wadahLangkah">
+    <div class="progres" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="label-langkah" id="labelLangkah"></div>
+
+    <!-- 1. ORDER & EBOOK -->
+    <section class="kartu langkah" data-langkah="1">
+      <h2 data-i="s1h"></h2>
+      <p class="ket" data-i="s1k"></p>
+      <label for="orderId" data-i="lblOrder"></label>
+      <input id="orderId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="32 huruf & angka">
+      <div class="bantu" data-i="bantuOrder"></div>
+      <label for="email" data-i="lblEmail"></label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com">
+      <div class="bantu" data-i="bantuEmail"></div>
+      <label for="nama" data-i="lblNama"></label>
+      <input id="nama" autocomplete="name">
+      <div class="bantu" data-i="bantuNama"></div>
+      <div id="infoBayar"></div>
+      <div class="pesan" id="pesan1" role="alert"></div>
+      <div class="aksi"><button class="tombol" type="button" id="lanjut1"><span class="putar"></span><span data-i="lanjut"></span></button></div>
+    </section>
+
+    <!-- 2. TOPIK -->
+    <section class="kartu langkah tersembunyi" data-langkah="2">
+      <h2 data-i="s2h"></h2>
+      <p class="ket" id="ketTopik"></p>
+      <div class="topik" id="daftarTopik"></div>
+      <button class="reset" type="button" id="ulangTopik" data-i="ulang"></button>
+      <div class="info kuning" data-i="infoSudahAda"></div>
+      <div class="pesan" id="pesan2" role="alert"></div>
+      <div class="aksi"><button class="tombol garis" type="button" data-kembali data-i="kembali"></button><button class="tombol" type="button" id="lanjut2" data-i="lanjut"></button></div>
+    </section>
+
+    <!-- 3. CEK & KIRIM -->
+    <section class="kartu langkah tersembunyi" data-langkah="3">
+      <h2 data-i="s3h"></h2>
+      <p class="ket" data-i="s3k"></p>
+      <dl class="ringkas" id="ringkas"></dl>
+      <label class="centang"><input type="checkbox" id="setuju"><span data-i="setuju"></span></label>
+      <input class="madu" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="pesan" id="pesan3" role="alert"></div>
+      <div class="aksi"><button class="tombol garis" type="button" data-kembali data-i="kembali"></button><button class="tombol" type="button" id="kirim"><span class="putar"></span><span data-i="kirim"></span></button></div>
+    </section>
+  </div>
+
+  <!-- SELESAI -->
+  <section class="kartu sukses tersembunyi" id="selesai">
+    <div class="lingkar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3F6B3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+    <h2 id="judulSelesai"></h2>
+    <p class="ket" id="isiSelesai"></p>
+    <div class="aksi" id="aksiLagi"><button class="tombol" type="button" id="isiLagi" data-i="isiLagi"></button></div>
+    <p class="bantu" style="margin-top:16px" data-i="adaKendala"></p>
+  </section>
+
+  <footer>Bukan Ramalan · Zi Wei Dou Shu</footer>
+</div>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbw9fBm8bFxJrPd_1wmwTh0De0RayxHiTUF0liP-C9VZrX2lw2fdX7HvpkIdmc5IDkCO/exec';
+  // Google Form susulan lama tetap jadi sumber data (sheet 1_psWfG86HnuP69tz_Z4DTYjo1mlSPAfcks4Pi9WA6jM), jadi otomasi ebook tidak berubah.
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfbyh-hZyqU4h4JcKYg-cCuAatfoYqGbPhPzmrfJplZN-9Zmw/formResponse';
+  var HELP = 'https://zenhelmina.github.io/order-help/';
+  var E = { order: 'entry.1611402904', email: 'entry.875777862', nama: 'entry.1798358541', topik: ['entry.657210921', 'entry.512419598', 'entry.2049177231'] };
+  var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua'];
+
+  var T = {
+    id: {
+      judul: 'Topik tambahan ebook', sub: 'Untuk kamu yang sudah menerima ebook Life Blueprint dan sudah bayar Topik Tambahan di Lynk. Bab barunya kami tambahkan ke ebook kamu.',
+      langkah: function (n) { return 'Langkah ' + n + ' dari 3'; },
+      s1h: 'Order & ebook kamu', s1k: 'Order ID ada di email pembayaran Topik Tambahan dari Lynk.', lblOrder: 'Order ID Topik Tambahan',
+      bantuOrder: 'Nggak dapat email dari Lynk? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Kabari lewat Order Help</a>.',
+      lblEmail: 'Email yang menerima ebook', bantuEmail: 'Ebook lengkap dengan bab baru dikirim ke email ini.',
+      lblNama: 'Nama di ebook', phNama: 'contoh: Claire Minerva', bantuNama: 'Tulis persis seperti di sampul ebook, supaya kami tidak salah ebook.',
+      lanjut: 'Lanjut', kembali: 'Kembali', kirim: 'Kirim',
+      bayarOk: 'Pembayaran ditemukan ✓', nTopik: function (n) { return n + ' topik tambahan'; },
+      perOrang: function (q) { return ' · untuk ' + q + ' orang: isi form ini sekali untuk tiap nama'; },
+      jmlRagu: 'Jumlah topik di pembayaranmu belum jelas. Tetap boleh lanjut, nanti tim kami cek dulu sebelum dikerjakan.',
+      belumBayar: 'Pembayaran untuk Order ID ini belum kelihatan. Kalau baru bayar, kadang perlu beberapa menit. Boleh lanjut isi, bab baru dikerjakan setelah pembayaran cocok.',
+      tanpaEbook: 'Kami belum menemukan ebook yang dikirim ke email ini. Pakai email yang <b>menerima</b> ebook Life Blueprint ya. Kalau sudah benar, lanjut saja.',
+      s2h: 'Topik apa yang mau ditambah?',
+      ketTopikN: function (n) { return 'Kamu dapat ' + n + ' topik. Ketuk ' + n + ' topik sesuai urutan prioritas.'; },
+      ketTopikRagu: 'Ketuk sesuai urutan prioritas (maksimal 3).',
+      topik: TOPIK, ulang: 'Ulang urutan',
+      infoSudahAda: 'Pilih topik yang <b>belum ada</b> di ebook kamu. Topik yang sudah ada akan dilewati.',
+      topikLewat: 'Topik bernomor abu-abu di luar jumlah yang kamu bayar, jadi tidak dikerjakan.',
+      s3h: 'Cek lagi sebelum kirim', s3k: 'Bab baru ditulis khusus dari chart di ebook kamu, lalu ebook lengkapnya dikirim ulang.',
+      r: { order: 'Order ID', email: 'Dikirim ke', nama: 'Nama di ebook', topik: 'Topik baru' },
+      setuju: 'Data di atas sudah benar, dan topik yang dipilih belum ada di ebook saya.',
+      e: { order: 'Isi Order ID dari email Lynk ya.', email: 'Email belum benar.', nama: 'Isi nama seperti di ebook.',
+           topik: 'Pilih minimal 1 topik.', topikN: function (n) { return 'Kamu dapat ' + n + ' topik. Pilih ' + n + ' topik ya.'; },
+           setuju: 'Centang dulu ya.', gagal: 'Gagal terkirim. Cek koneksi lalu coba lagi ya.' },
+      okJudul: 'Topik tambahan diterima', okUmum: 'Data sudah dikirim',
+      okIsi: function (e) { return 'Bab barunya kami kerjakan, lalu ebook lengkap dikirim ke <b>' + e + '</b>. Cek juga folder Spam / Promosi ya.'; },
+      okRagu: 'Kami belum bisa memastikan datanya sudah masuk. Kalau dalam 1 hari belum ada kabar, hubungi kami lewat Order Help ya.',
+      isiLagi: 'Isi untuk nama berikutnya',
+      adaKendala: 'Ada kendala? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>'
+    },
+    zh: {
+      judul: '电子书追加主题', sub: '适用于已经收到《Life Blueprint》电子书、并已在 Lynk 购买“追加主题”的您。新章节会加进您的电子书里。',
+      langkah: function (n) { return '第 ' + n + ' 步，共 3 步'; },
+      s1h: '您的订单与电子书', s1k: '订单编号（Order ID）在 Lynk 寄来的“追加主题”付款邮件里。', lblOrder: '追加主题的订单编号',
+      bantuOrder: '没收到 Lynk 的邮件？<a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">请通过 Order Help 告诉我们</a>。',
+      lblEmail: '收到电子书的邮箱', bantuEmail: '加上新章节的完整电子书会寄到这个邮箱。',
+      lblNama: '电子书上的名字', phNama: '例如：陈美娜', bantuNama: '请照电子书封面上的名字填写，以免弄错电子书。',
+      lanjut: '下一步', kembali: '返回', kirim: '提交',
+      bayarOk: '已找到付款 ✓', nTopik: function (n) { return '追加 ' + n + ' 个主题'; },
+      perOrang: function (q) { return ' · 共 ' + q + ' 位：每个名字各填一次'; },
+      jmlRagu: '付款里的主题数量还不清楚。您可以继续填写，我们会先核对再开始写。',
+      belumBayar: '暂时查不到这个订单编号的付款。如果刚付款，有时需要几分钟。您可以继续填写，付款核对后就会开始写新章节。',
+      tanpaEbook: '我们还没找到寄到这个邮箱的电子书。请使用<b>收到</b>《Life Blueprint》电子书的邮箱。如果邮箱没错，请直接继续。',
+      s2h: '想追加哪些主题？',
+      ketTopikN: function (n) { return '您可以追加 ' + n + ' 个主题，请按优先顺序点选 ' + n + ' 个。'; },
+      ketTopikRagu: '请按优先顺序点选（最多 3 个）。',
+      topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系'], ulang: '重新排序',
+      infoSudahAda: '请选择电子书里<b>还没有</b>的主题。已经有的主题会被跳过。',
+      topikLewat: '灰色编号的主题超出您购买的数量，不会写。',
+      s3h: '提交前请再检查一遍', s3k: '新章节会根据您电子书里的命盘专门撰写，完成后重新寄出完整的电子书。',
+      r: { order: '订单编号', email: '寄到', nama: '电子书上的名字', topik: '新主题' },
+      setuju: '以上资料正确，所选的主题我的电子书里还没有。',
+      e: { order: '请填写 Lynk 邮件里的订单编号。', email: '邮箱格式不正确。', nama: '请照电子书上的名字填写。',
+           topik: '请至少选择 1 个主题。', topikN: function (n) { return '您可以追加 ' + n + ' 个主题，请选择 ' + n + ' 个。'; },
+           setuju: '请先勾选确认。', gagal: '提交失败，请检查网络后再试一次。' },
+      okJudul: '已收到追加主题', okUmum: '资料已提交',
+      okIsi: function (e) { return '我们会撰写新章节，然后把完整的电子书寄到 <b>' + e + '</b>。也请看看垃圾邮件 / 推广邮件文件夹。'; },
+      okRagu: '我们暂时无法确认资料已经收到。如果 1 天内还没有消息，请通过 Order Help 联系我们。',
+      isiLagi: '为下一个名字填写',
+      adaKendala: '遇到问题？<a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>'
+    }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var lang = q.get('lang') === 'zh' ? 'zh' : 'id';
+  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) lang = simpan === 'zh' ? 'zh' : 'id'; } catch (e) {}
+  var L = T[lang], langkah = 1, bayar = null, hasilCek = null, urut = [], terisiAwal = 0;
+
+  function api(body) {
+    if (window.PRATINJAU) return new Promise(function (ok) { setTimeout(function () { ok(window.PRATINJAU(body)); }, 500); });
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pesan(n, teks) { var el = $('pesan' + n); el.textContent = teks; el.classList.toggle('tampil', !!teks); if (teks) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  function muat(btn, ya) { btn.disabled = ya; btn.classList.toggle('memuat', ya); }
+  function jml() { return bayar && bayar.jml ? bayar.jml : 0; }   // 0 = belum jelas → maksimal 3
+
+  function terapkanBahasa() {
+    L = T[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh' : 'id';
+    document.title = lang === 'zh' ? '电子书追加主题 · Bukan Ramalan' : 'Topik Tambahan · Bukan Ramalan';
+    document.querySelectorAll('.bahasa-ui button').forEach(function (b) { b.classList.toggle('aktif', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i]').forEach(function (el) { var v = L[el.getAttribute('data-i')]; if (typeof v === 'string') el.innerHTML = v; });
+    $('nama').placeholder = L.phNama;
+    $('labelLangkah').textContent = L.langkah(langkah);
+    $('ketTopik').textContent = jml() ? L.ketTopikN(jml()) : L.ketTopikRagu;
+    gambarInfo();
+    if (langkah === 2) gambarTopik();
+    if (langkah === 3) ringkasan();
+  }
+  document.querySelectorAll('.bahasa-ui button').forEach(function (b) {
+    b.onclick = function () { lang = b.getAttribute('data-lang'); try { localStorage.setItem('br_lang', lang); } catch (e) {} terapkanBahasa(); };
+  });
+
+  function gambarInfo() {
+    var r = hasilCek, h = '';
+    if (!r) { $('infoBayar').innerHTML = ''; return; }
+    if (r.ditemukan) {
+      h += r.jml ? '<div class="info hijau"><b>' + L.bayarOk + '</b><br>' + L.nTopik(r.jml) + (r.qty > 1 ? L.perOrang(r.qty) : '') + '</div>'
+                 : '<div class="info kuning"><b>' + L.bayarOk + '</b><br>' + L.jmlRagu + '</div>';
+    } else h += '<div class="info kuning">' + L.belumBayar + '</div>';
+    if (r.adaEbook === false) h += '<div class="info kuning">' + L.tanpaEbook + '</div>';
+    $('infoBayar').innerHTML = h;
+  }
+
+  function gambarTopik() {
+    var n = jml() || 3;
+    $('daftarTopik').innerHTML = TOPIK.map(function (t, i) {
+      var k = urut.indexOf(t), kelas = k < 0 ? '' : k < n ? 'dipilih' : 'lewat';
+      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + '</span></button>';
+    }).join('') + (urut.length > n ? '<div class="bantu">' + L.topikLewat + '</div>' : '');
+    $('daftarTopik').querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () { var t = b.getAttribute('data-t'), k = urut.indexOf(t); if (k >= 0) urut.splice(k, 1); else urut.push(t); gambarTopik(); };
+    });
+  }
+  $('ulangTopik').onclick = function () { urut = []; gambarTopik(); };
+
+  function tampil(n) {
+    langkah = n;
+    document.querySelectorAll('.langkah').forEach(function (s) { s.classList.toggle('tersembunyi', +s.getAttribute('data-langkah') !== n); });
+    document.querySelectorAll('.progres span').forEach(function (s, i) { s.classList.toggle('aktif', i < n); });
+    $('labelLangkah').textContent = L.langkah(n);
+    if (n === 2) gambarTopik();
+    if (n === 3) ringkasan();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-kembali]').forEach(function (b) { b.onclick = function () { tampil(langkah - 1); }; });
+
+  function cek() { return api({ aksi: 'cekSusulan', orderId: $('orderId').value.trim(), email: $('email').value.trim() }); }
+
+  $('lanjut1').onclick = function () {
+    pesan(1, '');
+    if ($('orderId').value.replace(/[^a-z0-9]/gi, '').length < 6) return pesan(1, L.e.order);
+    if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())) return pesan(1, L.e.email);
+    if (!$('nama').value.trim()) return pesan(1, L.e.nama);
+    muat($('lanjut1'), true);
+    cek().then(function (r) {
+      muat($('lanjut1'), false);
+      hasilCek = r && r.ok ? r : null;
+      bayar = r && r.ditemukan ? r : null;
+      terisiAwal = r && typeof r.terisi === 'number' ? r.terisi : -1;
+      terapkanBahasa();
+      setTimeout(function () { tampil(2); }, bayar && bayar.jml && r.adaEbook !== false ? 700 : 2000);
+    }).catch(function () { muat($('lanjut1'), false); hasilCek = null; bayar = null; terisiAwal = -1; terapkanBahasa(); tampil(2); });
+  };
+
+  $('lanjut2').onclick = function () {
+    pesan(2, '');
+    if (!urut.length) return pesan(2, L.e.topik);
+    if (jml() && urut.length < jml()) return pesan(2, L.e.topikN(jml()));
+    tampil(3);
+  };
+
+  function ringkasan() {
+    var n = jml() || 3, R = L.r;
+    var topik = urut.slice(0, n).map(function (t, i) { return (i + 1) + '. ' + esc(L.topik[TOPIK.indexOf(t)]); }).join('<br>');
+    $('ringkas').innerHTML = [[R.nama, esc($('nama').value.trim()), 1], [R.topik, topik, 1], [R.email, esc($('email').value.trim())], [R.order, esc($('orderId').value.trim())]]
+      .map(function (b) { return '<div' + (b[2] ? ' class="penting"' : '') + '><dt>' + b[0] + '</dt><dd>' + b[1] + '</dd></div>'; }).join('');
+  }
+
+  $('kirim').onclick = function () {
+    pesan(3, '');
+    if (!$('setuju').checked) return pesan(3, L.e.setuju);
+    if ($('website').value) return;
+    var f = new URLSearchParams();
+    f.append(E.order, $('orderId').value.trim()); f.append(E.email, $('email').value.trim()); f.append(E.nama, $('nama').value.trim());
+    urut.slice(0, jml() || 3).forEach(function (t, i) { f.append(E.topik[i], t); });
+    muat($('kirim'), true);
+    var sebelum = terisiAwal;
+    var awal = sebelum < 0 ? Promise.resolve(-1) : cek().then(function (r) { return r && typeof r.terisi === 'number' ? r.terisi : -1; }).catch(function () { return -1; });
+    awal.then(function (s) {
+      sebelum = s;
+      var kirim = window.PRATINJAU ? Promise.resolve() : fetch(FORM, { method: 'POST', mode: 'no-cors', body: f });
+      return kirim.then(function () {
+        if (sebelum < 0) return 'tidakTahu';
+        var coba = 0;
+        return new Promise(function (ok) {
+          (function ulang() {
+            cek().then(function (r) {
+              if (r && r.terisi > sebelum) return ok('masuk');
+              if (++coba >= 6) return ok('tidakTahu');
+              setTimeout(ulang, 2500);
+            }).catch(function () { if (++coba >= 6) ok('tidakTahu'); else setTimeout(ulang, 2500); });
+          })();
+        });
+      });
+    }).then(function (hasil) { muat($('kirim'), false); selesai(hasil); })
+      .catch(function () { muat($('kirim'), false); pesan(3, L.e.gagal); });
+  };
+
+  function selesai(hasil) {
+    $('wadahLangkah').classList.add('tersembunyi'); $('selesai').classList.remove('tersembunyi');
+    $('judulSelesai').textContent = hasil === 'masuk' ? L.okJudul : L.okUmum;
+    $('isiSelesai').innerHTML = L.okIsi(esc($('email').value.trim())) + (hasil === 'masuk' ? '' : '<br><br><small>' + L.okRagu + '</small>');
+    $('aksiLagi').classList.toggle('tersembunyi', !(bayar && bayar.qty > 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $('isiLagi').onclick = function () {
+    $('nama').value = ''; $('setuju').checked = false; urut = []; terisiAwal = Math.max(terisiAwal, 0);
+    $('selesai').classList.add('tersembunyi'); $('wadahLangkah').classList.remove('tersembunyi'); tampil(1); $('nama').focus();
+  };
+
+  if (q.get('id')) $('orderId').value = q.get('id');
+  if (q.get('email')) $('email').value = q.get('email');
+  terapkanBahasa();
+  tampil(1);
+})();
+</script>
+</body>
+</html>
