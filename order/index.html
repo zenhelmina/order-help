@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Form Order Chart · Bukan Ramalan</title>
-<meta name="description" content="Isi data lahir untuk chart Zi Wei Dou Shu kamu setelah bayar di Lynk.">
+<meta name="description" content="Isi data lahir untuk chart Zi Wei Dou Shu kamu setelah bayar di Lynk. 付款后填写出生资料。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,124 +97,130 @@
   .madu { position: absolute; left: -9999px; }
   @media (max-width: 360px) { .b3 { grid-template-columns: 1fr 1fr; } .b3 select:last-child { grid-column: span 2; } .segmen { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  /* pilihan bahasa tampilan */
+  .bahasa-ui { display: flex; justify-content: center; gap: 4px; margin: 0 auto 14px; background: var(--kartu); border: 1px solid var(--garis);
+    border-radius: 999px; padding: 3px; width: max-content; }
+  .bahasa-ui button { font: 500 13px 'Lora', Georgia, serif; color: var(--pudar); background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 32px; }
+  .bahasa-ui button.aktif { background: var(--aksen); color: #fff; }
+  html[lang=zh] body { font-family: 'Lora', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', Georgia, serif; }
+  html[lang=zh] h1, html[lang=zh] h2 { font-family: 'Playfair Display', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Georgia, serif; letter-spacing: .02em; }
+  .segmen.s3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 360px) { .segmen.s3 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wadah">
+  <div class="bahasa-ui" role="group" aria-label="Bahasa / 语言">
+    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="zh">中文</button>
+  </div>
   <header>
     <div class="merek">Bukan Ramalan</div>
-    <h1>Form data lahir</h1>
-    <p class="sub">Isi setelah bayar di Lynk. Chart Zi Wei Dou Shu kamu dihitung otomatis dari data ini, jadi cek lagi sebelum kirim ya.</p>
+    <h1 data-i="judul">Form data lahir</h1>
+    <p class="sub" data-i="sub"></p>
   </header>
 
   <div id="wadahLangkah">
     <div class="progres" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="label-langkah" id="labelLangkah">Langkah 1 dari 4</div>
+    <div class="label-langkah" id="labelLangkah"></div>
 
     <!-- 1. ORDER -->
     <section class="kartu langkah" data-langkah="1">
-      <h2>Order kamu</h2>
-      <p class="ket">Order ID ada di email pembayaran dari Lynk.</p>
-      <label for="orderId">Order ID</label>
+      <h2 data-i="s1h"></h2>
+      <p class="ket" data-i="s1k"></p>
+      <label for="orderId" data-i="lblOrder"></label>
       <input id="orderId" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="32 huruf & angka / ZWDS-FREE-…">
-      <div class="bantu">Nggak dapat email dari Lynk? <a class="tautan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Minta Order ID di sini</a>.</div>
-      <label for="email">Email</label>
+      <div class="bantu" data-i="bantuOrder"></div>
+      <label for="email" data-i="lblEmail"></label>
       <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com">
-      <div class="bantu">Chart dan ebook dikirim ke email ini. Sebaiknya sama dengan email waktu bayar.</div>
+      <div class="bantu" data-i="bantuEmail"></div>
       <div id="infoBayar"></div>
       <div class="pesan" id="pesan1" role="alert"></div>
-      <div class="aksi"><button class="tombol" type="button" id="lanjut1"><span class="putar"></span><span>Lanjut</span></button></div>
+      <div class="aksi"><button class="tombol" type="button" id="lanjut1"><span class="putar"></span><span data-i="lanjut"></span></button></div>
     </section>
 
     <!-- 2. DATA LAHIR -->
     <section class="kartu langkah tersembunyi" data-langkah="2">
-      <h2>Data lahir</h2>
-      <p class="ket" id="ketOrang">Untuk orang yang dibuatkan chart.</p>
-      <label for="nama">Nama di chart</label>
-      <input id="nama" autocomplete="name" placeholder="contoh: Yen Lyn">
-      <span class="judul-field">Jenis kelamin</span>
+      <h2 data-i="s2h"></h2>
+      <p class="ket" id="ketOrang"></p>
+      <label for="nama" data-i="lblNama"></label>
+      <input id="nama" autocomplete="name">
+      <span class="judul-field" data-i="lblGender"></span>
       <div class="segmen" role="radiogroup">
-        <label class="pil"><input type="radio" name="gender" value="Perempuan"><span><b>Perempuan</b></span></label>
-        <label class="pil"><input type="radio" name="gender" value="Laki-laki"><span><b>Laki-laki</b></span></label>
+        <label class="pil"><input type="radio" name="gender" value="Perempuan"><span><b data-i="perempuan"></b></span></label>
+        <label class="pil"><input type="radio" name="gender" value="Laki-laki"><span><b data-i="lakilaki"></b></span></label>
       </div>
-      <span class="judul-field">Tanggal lahir (masehi, sesuai akta)</span>
+      <span class="judul-field" data-i="lblTgl"></span>
       <div class="baris b3">
         <select id="tglHari" aria-label="Tanggal"></select>
         <select id="tglBulan" aria-label="Bulan"></select>
         <select id="tglTahun" aria-label="Tahun"></select>
       </div>
-      <div class="bantu" id="hariTampil">Tahunya tanggal imlek aja? Tulis di catatan di langkah 4, nanti kami bantu cek.</div>
-      <span class="judul-field">Jam lahir</span>
+      <div class="bantu" id="hariTampil"></div>
+      <span class="judul-field" data-i="lblJam"></span>
       <div class="baris b2">
         <select id="jamJam" aria-label="Jam"></select>
         <select id="jamMenit" aria-label="Menit"></select>
       </div>
-      <div class="bantu">Pakai format 24 jam: jam 3 sore = 15.</div>
-      <span class="judul-field">Seberapa yakin dengan jam lahirnya?</span>
+      <div class="bantu" data-i="bantuJam"></div>
+      <span class="judul-field" data-i="lblYakin"></span>
       <div class="segmen" role="radiogroup">
-        <label class="pil"><input type="radio" name="yakin" value="Pasti (dari akta / catatan)"><span><b>Pasti</b><small>Dari akta, catatan, atau orang tua ingat jelas</small></span></label>
-        <label class="pil"><input type="radio" name="yakin" value="Perkiraan"><span><b>Perkiraan</b><small>Cuma kira-kira, misalnya "sekitar jam 2"</small></span></label>
+        <label class="pil"><input type="radio" name="yakin" value="Pasti (dari akta / catatan)"><span><b data-i="pasti"></b><small data-i="pastiK"></small></span></label>
+        <label class="pil"><input type="radio" name="yakin" value="Perkiraan"><span><b data-i="kira"></b><small data-i="kiraK"></small></span></label>
       </div>
-      <div class="info kuning tersembunyi" id="infoPerkiraan">Nggak apa-apa. Setelah kirim, kamu dapat email berisi panduan singkat untuk mencari jam yang paling pas. Chart dibuat setelah jamnya pasti, karena beda 2 jam saja chart-nya bisa berubah.</div>
+      <div class="info kuning tersembunyi" id="infoPerkiraan" data-i="infoKira"></div>
       <div class="baris b2">
-        <div><label for="kota">Kota lahir</label><input id="kota" placeholder="contoh: Medan"></div>
-        <div><label for="negara">Negara lahir</label><input id="negara" value="Indonesia"></div>
+        <div><label for="kota" data-i="lblKota"></label><input id="kota"></div>
+        <div><label for="negara" data-i="lblNegara"></label><input id="negara" value="Indonesia"></div>
       </div>
       <div class="pesan" id="pesan2" role="alert"></div>
-      <div class="aksi"><button class="tombol garis" type="button" data-kembali>Kembali</button><button class="tombol" type="button" id="lanjut2">Lanjut</button></div>
+      <div class="aksi"><button class="tombol garis" type="button" data-kembali data-i="kembali"></button><button class="tombol" type="button" id="lanjut2" data-i="lanjut"></button></div>
     </section>
 
     <!-- 3. TOPIK -->
     <section class="kartu langkah tersembunyi" data-langkah="3">
-      <h2>Mau dibahas lebih dalam soal apa?</h2>
-      <p class="ket" id="ketTopik">Ketuk sesuai urutan prioritas. Topik nomor 1 dibahas paling dalam.</p>
+      <h2 data-i="s3h"></h2>
+      <p class="ket" id="ketTopik"></p>
       <div class="topik" id="daftarTopik"></div>
-      <button class="reset" type="button" id="ulangTopik">Ulang urutan</button>
+      <button class="reset" type="button" id="ulangTopik" data-i="ulang"></button>
       <div id="blokBahasa">
-        <span class="judul-field">Bahasa ebook</span>
-        <div class="segmen" role="radiogroup">
-          <label class="pil"><input type="radio" name="bahasa" value="Bahasa Indonesia" checked><span><b>Indonesia</b></span></label>
-          <label class="pil"><input type="radio" name="bahasa" value="English"><span><b>English</b></span></label>
+        <span class="judul-field" id="judulBahasa"></span>
+        <div class="segmen" id="pilihBahasa" role="radiogroup">
+          <label class="pil" id="pilId"><input type="radio" name="bahasa" value="Bahasa Indonesia" checked><span><b>Indonesia</b></span></label>
+          <label class="pil" id="pilEn"><input type="radio" name="bahasa" value="English"><span><b>English</b></span></label>
+          <label class="pil tersembunyi" id="pilZh"><input type="radio" name="bahasa" value="中文 (简体)"><span><b>中文</b></span></label>
         </div>
-        <div class="bantu">Untuk paket yang ada ebook-nya. Chart dan email tetap bahasa Indonesia.</div>
+        <div class="bantu" id="bantuBahasa"></div>
       </div>
       <div class="pesan" id="pesan3" role="alert"></div>
-      <div class="aksi"><button class="tombol garis" type="button" data-kembali>Kembali</button><button class="tombol" type="button" id="lanjut3">Lanjut</button></div>
+      <div class="aksi"><button class="tombol garis" type="button" data-kembali data-i="kembali"></button><button class="tombol" type="button" id="lanjut3" data-i="lanjut"></button></div>
     </section>
 
     <!-- 4. CEK & KIRIM -->
     <section class="kartu langkah tersembunyi" data-langkah="4">
-      <h2>Cek lagi sebelum kirim</h2>
-      <p class="ket">Chart dihitung otomatis dari data ini. Salah tanggal atau jam = chart salah.</p>
+      <h2 data-i="s4h"></h2>
+      <p class="ket" data-i="s4k"></p>
       <dl class="ringkas" id="ringkas"></dl>
-      <label for="ig">Akun Instagram <span class="ops">(opsional)</span></label>
+      <label for="ig" data-i="lblIg"></label>
       <input id="ig" autocapitalize="off" placeholder="@username">
-      <label for="catatan">Catatan <span class="ops">(opsional)</span></label>
-      <textarea id="catatan" placeholder="Misalnya: tanggal imlek-nya bulan 4 hari ke-3"></textarea>
-      <span class="judul-field">Tahu chart ini dari mana? <span class="ops">(opsional)</span></span>
-      <select id="sumber">
-        <option value="">Pilih</option>
-        <option>Postingan / Reels Instagram @zenhelmina</option>
-        <option>Story Instagram</option>
-        <option>Konten khusus subscriber</option>
-        <option>Teman atau keluarga</option>
-        <option value="__lain">Lainnya</option>
-      </select>
-      <input id="sumberLain" class="tersembunyi" style="margin-top:8px" placeholder="Dari mana?">
-      <label class="centang"><input type="checkbox" id="setuju"><span>Saya setuju data lahir dipakai hanya untuk membuat chart ini, dan data di atas sudah benar.</span></label>
+      <label for="catatan" data-i="lblCatatan"></label>
+      <textarea id="catatan"></textarea>
+      <span class="judul-field" data-i="lblSumber"></span>
+      <select id="sumber"></select>
+      <input id="sumberLain" class="tersembunyi" style="margin-top:8px">
+      <label class="centang"><input type="checkbox" id="setuju"><span data-i="setuju"></span></label>
       <input class="madu" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="pesan" id="pesan4" role="alert"></div>
-      <div class="aksi"><button class="tombol garis" type="button" data-kembali>Kembali</button><button class="tombol" type="button" id="kirim"><span class="putar"></span><span>Kirim</span></button></div>
+      <div class="aksi"><button class="tombol garis" type="button" data-kembali data-i="kembali"></button><button class="tombol" type="button" id="kirim"><span class="putar"></span><span data-i="kirim"></span></button></div>
     </section>
   </div>
 
   <!-- SELESAI -->
   <section class="kartu sukses tersembunyi" id="selesai">
     <div class="lingkar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3F6B3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
-    <h2 id="judulSelesai">Data diterima</h2>
+    <h2 id="judulSelesai"></h2>
     <p class="ket" id="isiSelesai"></p>
-    <div class="aksi" id="aksiLagi"><button class="tombol" type="button" id="isiLagi">Isi untuk orang berikutnya</button></div>
-    <p class="bantu" style="margin-top:16px">Ada kendala? <a class="tautan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Order Help</a></p>
+    <div class="aksi" id="aksiLagi"><button class="tombol" type="button" id="isiLagi" data-i="isiLagi"></button></div>
+    <p class="bantu" style="margin-top:16px" data-i="adaKendala"></p>
   </section>
 
   <footer>Bukan Ramalan · Zi Wei Dou Shu</footer>
@@ -224,15 +230,139 @@
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbw9fBm8bFxJrPd_1wmwTh0De0RayxHiTUF0liP-C9VZrX2lw2fdX7HvpkIdmc5IDkCO/exec';
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfjfALn8XqvAV3D5Os-6g0lbbKsjOMJIU6i1kEYo4TGI_k86g/formResponse';
+  var HELP = 'https://zenhelmina.github.io/order-help/';
+  // Pilihan ebook/chart 中文 baru ada di Google Form setelah Run tambahPertanyaanBahasa (rencana 1 Des 2026).
+  // Ubah jadi true SETELAH pilihan "中文 (简体)" muncul di Google Form. Tes dulu dengan ?zh=1.
+  var ZH_AKTIF = false;
   var E = { order: 'entry.2141207133', email: 'entry.850453487', nama: 'entry.406339649', gender: 'entry.1432740346',
     tgl: 'entry.524830024', jam: 'entry.901145361', yakin: 'entry.2027675722', kota: 'entry.455862363', negara: 'entry.84491131',
     ig: 'entry.714279922', catatan: 'entry.2115592320', topik: ['entry.2105498505', 'entry.1916324547', 'entry.1665575088', 'entry.1181293575'],
     bahasa: 'entry.733811016', sumber: 'entry.954948167', setuju: 'entry.195474926' };
+  // Nilai yang dikirim ke Google Form selalu teks Indonesia aslinya; label tampilan saja yang diterjemahkan.
   var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua'];
-  var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-  var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  var SUMBER = ['Postingan / Reels Instagram @zenhelmina', 'Story Instagram', 'Konten khusus subscriber', 'Teman atau keluarga'];
+
+  var T = {
+    id: {
+      judul: 'Form data lahir',
+      sub: 'Isi setelah bayar di Lynk. Chart Zi Wei Dou Shu kamu dihitung otomatis dari data ini, jadi cek lagi sebelum kirim ya.',
+      langkah: function (n) { return 'Langkah ' + n + ' dari 4'; },
+      s1h: 'Order kamu', s1k: 'Order ID ada di email pembayaran dari Lynk.', lblOrder: 'Order ID',
+      bantuOrder: 'Nggak dapat email dari Lynk? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Minta Order ID di sini</a>.',
+      lblEmail: 'Email', bantuEmail: 'Chart dan ebook dikirim ke email ini. Sebaiknya sama dengan email waktu bayar.',
+      lanjut: 'Lanjut', kembali: 'Kembali', kirim: 'Kirim',
+      s2h: 'Data lahir', orang1: 'Untuk orang yang dibuatkan chart.', orangLagi: 'Untuk orang berikutnya, Order ID dan email sama.',
+      lblNama: 'Nama di chart', phNama: 'contoh: Yen Lyn', lblGender: 'Jenis kelamin', perempuan: 'Perempuan', lakilaki: 'Laki-laki',
+      lblTgl: 'Tanggal lahir (masehi, sesuai akta)', phTgl: ['Tgl', 'Bulan', 'Tahun'], phJam: ['Jam', 'Menit'],
+      hariAwal: 'Tahunya tanggal imlek aja? Tulis di catatan di langkah 4, nanti kami bantu cek.',
+      hariJadi: 'Jadi: ', hariSalah: 'Tanggal ini tidak ada, cek lagi ya.',
+      lblJam: 'Jam lahir', bantuJam: 'Pakai format 24 jam: jam 3 sore = 15.',
+      waktu: [' · dini hari', ' · pagi', ' · siang', ' · sore', ' · malam'],
+      lblYakin: 'Seberapa yakin dengan jam lahirnya?', pasti: 'Pasti', pastiK: 'Dari akta, catatan, atau orang tua ingat jelas',
+      kira: 'Perkiraan', kiraK: 'Cuma kira-kira, misalnya "sekitar jam 2"',
+      infoKira: 'Nggak apa-apa. Setelah kirim, kamu dapat email berisi panduan singkat untuk mencari jam yang paling pas. Chart dibuat setelah jamnya pasti, karena beda 2 jam saja chart-nya bisa berubah.',
+      lblKota: 'Kota lahir', phKota: 'contoh: Medan', lblNegara: 'Negara lahir',
+      s3h: 'Mau dibahas lebih dalam soal apa?', topik: TOPIK, ulang: 'Ulang urutan',
+      ketTopik1: function (lynk) { return 'Ketuk sesuai urutan prioritas. Topik nomor 1 dibahas paling dalam' + (lynk ? ' (paketmu 1 topik).' : '.'); },
+      ketTopikN: function (n) { return 'Paketmu dapat ' + n + ' topik. Ketuk ' + n + ' topik sesuai urutan prioritas.'; },
+      topikLewat: 'Topik bernomor abu-abu di luar paketmu, jadi tidak dibahas khusus.',
+      judulBahasaEbook: 'Bahasa ebook', judulBahasaChart: 'Bahasa chart',
+      bantuBahasa: 'Untuk paket yang ada ebook-nya. Chart dan email tetap bahasa Indonesia.',
+      bantuBahasaZh: 'Pilih 中文 kalau mau chart, email, dan ebook dalam bahasa Mandarin. Indonesia/English: chart dan email bahasa Indonesia.',
+      bantuBahasaChartZh: 'Pilih 中文 kalau mau chart dan email dalam bahasa Mandarin.',
+      s4h: 'Cek lagi sebelum kirim', s4k: 'Chart dihitung otomatis dari data ini. Salah tanggal atau jam = chart salah.',
+      r: { nama: 'Nama', gender: 'Jenis kelamin', tgl: 'Tanggal lahir', jam: 'Jam lahir', tempat: 'Tempat lahir', topik: 'Topik',
+           bahasa: 'Bahasa', ke: 'Dikirim ke', order: 'Order ID', pasti: 'pasti', kira: 'perkiraan' },
+      lblIg: 'Akun Instagram <span class="ops">(opsional)</span>', lblCatatan: 'Catatan <span class="ops">(opsional)</span>',
+      phCatatan: 'Misalnya: tanggal imlek-nya bulan 4 hari ke-3',
+      lblSumber: 'Tahu chart ini dari mana? <span class="ops">(opsional)</span>', sumber: SUMBER, pilih: 'Pilih', lainnya: 'Lainnya', phLain: 'Dari mana?',
+      setuju: 'Saya setuju data lahir dipakai hanya untuk membuat chart ini, dan data di atas sudah benar.',
+      e: { order: 'Isi Order ID dari email Lynk ya.', email: 'Email belum benar.', nama: 'Isi nama di chart.', gender: 'Pilih jenis kelamin.',
+           tgl: 'Lengkapi tanggal lahir.', tglSalah: 'Tanggal lahir tidak ada di kalender, cek lagi ya.', tglDepan: 'Tanggal lahir belum lewat, cek tahunnya ya.',
+           jam: 'Lengkapi jam lahir (jam dan menit).', yakin: 'Pilih seberapa yakin dengan jam lahirnya.', kota: 'Isi kota lahir.', negara: 'Isi negara lahir.',
+           topik: 'Pilih minimal 1 topik.', topikN: function (n) { return 'Paketmu dapat ' + n + ' topik. Pilih ' + n + ' topik sesuai urutan ya.'; },
+           setuju: 'Centang persetujuan dulu ya.', gagal: 'Gagal terkirim. Cek koneksi lalu coba lagi ya.' },
+      bayarOk: 'Pembayaran ditemukan ✓', nTopik: function (n) { return ' · ' + n + ' topik bedah khusus'; },
+      sisa: function (s, q) { return ' · sisa ' + s + ' dari ' + q + ' chart'; },
+      habis: function (q) { return '<b>Order ID ini sudah dipakai untuk semua chart yang dibeli (' + q + ').</b> Kalau mau ganti data yang sudah dikirim, pakai <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a> ya.'; },
+      kodeOk: 'Kode gratis ✓',
+      belumBayar: 'Pembayaran untuk Order ID ini belum kelihatan. Kalau baru bayar, kadang perlu beberapa menit. Boleh lanjut isi, chart dikirim setelah pembayaran cocok.',
+      okNama: function (n) { return 'Data ' + n + ' sudah diterima'; }, okUmum: 'Data sudah dikirim',
+      okKira: function (e) { return 'Karena jam lahirnya perkiraan, dalam beberapa menit kamu dapat email di <b>' + e + '</b> berisi panduan mencari jam yang paling pas. Setelah itu isi form ini lagi dengan jam tersebut dan pilih <b>Pasti</b>.'; },
+      okChart: function (e) { return 'Chart Zi Wei Dou Shu dikirim ke <b>' + e + '</b> dalam ±10 menit. Cek juga folder Spam / Promosi ya.'; },
+      okEbook: ' Ebook Life Blueprint menyusul dalam beberapa hari.',
+      okRagu: 'Kami belum bisa memastikan datanya sudah masuk. Kalau dalam 30 menit belum ada email, kabari lewat Order Help ya.',
+      isiLagi: 'Isi untuk orang berikutnya',
+      adaKendala: 'Ada kendala? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>',
+      bulan: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+      hari: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+      teksTgl: function (x, H, B) { return H[x.obj.getDay()] + ', ' + x.d + ' ' + B[x.b - 1] + ' ' + x.t; }
+    },
+    zh: {
+      judul: '填写出生资料',
+      sub: '在 Lynk 付款后填写。您的紫微斗数命盘会根据这些资料自动排出，提交前请再检查一遍。',
+      langkah: function (n) { return '第 ' + n + ' 步，共 4 步'; },
+      s1h: '您的订单', s1k: '订单编号（Order ID）在 Lynk 的付款邮件里。', lblOrder: '订单编号 Order ID',
+      bantuOrder: '没收到 Lynk 的邮件？<a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">在这里重新索取订单编号</a>。',
+      lblEmail: '邮箱', bantuEmail: '命盘和电子书会寄到这个邮箱，最好和付款时用的邮箱相同。',
+      lanjut: '下一步', kembali: '返回', kirim: '提交',
+      s2h: '出生资料', orang1: '请填写要排命盘的那一位的资料。', orangLagi: '下一位：订单编号和邮箱不变。',
+      lblNama: '命盘上的名字', phNama: '例如：陈美娜', lblGender: '性别', perempuan: '女', lakilaki: '男',
+      lblTgl: '出生日期（公历，以出生证明为准）', phTgl: ['日', '月', '年'], phJam: ['时', '分'],
+      hariAwal: '只知道农历日期？请在第 4 步的备注里写上，我们会帮您核对。',
+      hariJadi: '即：', hariSalah: '这个日期不存在，请再检查一下。',
+      lblJam: '出生时间', bantuJam: '请用 24 小时制：下午 3 点 = 15。',
+      waktu: [' · 凌晨', ' · 上午', ' · 中午', ' · 下午', ' · 晚上'],
+      lblYakin: '出生时间有多确定？', pasti: '确定', pastiK: '来自出生证明、记录，或父母记得很清楚',
+      kira: '大概', kiraK: '只是大约，例如“两点左右”',
+      infoKira: '没关系。提交后您会收到一封邮件，里面有简单的方法帮您找出最准的时辰。时辰确定后才会排命盘，因为相差两个小时，命盘就可能不同。',
+      lblKota: '出生城市', phKota: '例如：棉兰', lblNegara: '出生国家',
+      s3h: '想深入了解哪一方面？', topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系'], ulang: '重新排序',
+      ketTopik1: function (lynk) { return '请按优先顺序点选。第 1 个主题分析得最深入' + (lynk ? '（您的配套含 1 个主题）。' : '。'); },
+      ketTopikN: function (n) { return '您的配套含 ' + n + ' 个主题，请按优先顺序点选 ' + n + ' 个主题。'; },
+      topikLewat: '灰色编号的主题不在您的配套内，不会专门分析。',
+      judulBahasaEbook: '电子书语言', judulBahasaChart: '命盘语言',
+      bantuBahasa: '适用于含电子书的配套。命盘和邮件为印尼文。',
+      bantuBahasaZh: '选择“中文”，命盘、邮件和电子书都会用简体中文。选印尼文 / English：命盘和邮件为印尼文。',
+      bantuBahasaChartZh: '选择“中文”，命盘和邮件会用简体中文。',
+      s4h: '提交前请再检查一遍', s4k: '命盘根据这些资料自动排出。日期或时间填错，命盘就会错。',
+      r: { nama: '名字', gender: '性别', tgl: '出生日期', jam: '出生时间', tempat: '出生地', topik: '主题',
+           bahasa: '语言', ke: '寄到', order: '订单编号', pasti: '确定', kira: '大概' },
+      lblIg: 'Instagram 账号 <span class="ops">（选填）</span>', lblCatatan: '备注 <span class="ops">（选填）</span>',
+      phCatatan: '例如：农历四月初三',
+      lblSumber: '您从哪里知道这个命盘？<span class="ops">（选填）</span>', sumber: ['Instagram @zenhelmina 的贴文 / Reels', 'Instagram 限时动态', '订阅者专属内容', '朋友或家人'],
+      pilih: '请选择', lainnya: '其他', phLain: '从哪里？',
+      setuju: '我同意出生资料只用于制作这份命盘，并确认以上资料正确。',
+      e: { order: '请填写 Lynk 邮件里的订单编号。', email: '邮箱格式不正确。', nama: '请填写命盘上的名字。', gender: '请选择性别。',
+           tgl: '请填写完整的出生日期。', tglSalah: '日历上没有这个日期，请再检查一下。', tglDepan: '出生日期还没到，请检查年份。',
+           jam: '请填写完整的出生时间（时和分）。', yakin: '请选择出生时间有多确定。', kota: '请填写出生城市。', negara: '请填写出生国家。',
+           topik: '请至少选择 1 个主题。', topikN: function (n) { return '您的配套含 ' + n + ' 个主题，请按顺序选择 ' + n + ' 个。'; },
+           setuju: '请先勾选同意。', gagal: '提交失败，请检查网络后再试一次。' },
+      bayarOk: '已找到付款 ✓', nTopik: function (n) { return ' · ' + n + ' 个专题分析'; },
+      sisa: function (s, q) { return ' · 还可填 ' + s + ' / ' + q + ' 份命盘'; },
+      habis: function (q) { return '<b>这个订单编号购买的 ' + q + ' 份命盘都已经填写过了。</b>如需修改已提交的资料，请使用 <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>。'; },
+      kodeOk: '免费兑换码 ✓',
+      belumBayar: '暂时查不到这个订单编号的付款。如果刚付款，有时需要几分钟。您可以继续填写，付款核对后就会寄出命盘。',
+      okNama: function (n) { return '已收到 ' + n + ' 的资料'; }, okUmum: '资料已提交',
+      okKira: function (e) { return '因为出生时间是大概的，几分钟内您会在 <b>' + e + '</b> 收到一封邮件，教您找出最准的时辰。之后请用那个时间再填一次这个表单，并选择<b>确定</b>。'; },
+      okChart: function (e) { return '紫微斗数命盘会在约 10 分钟内寄到 <b>' + e + '</b>。也请看看垃圾邮件 / 推广邮件文件夹。'; },
+      okEbook: '《Life Blueprint》电子书会在几天内寄出。',
+      okRagu: '我们暂时无法确认资料已经收到。如果 30 分钟内还没收到邮件，请通过 Order Help 告诉我们。',
+      isiLagi: '为下一位填写',
+      adaKendala: '遇到问题？<a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>',
+      bulan: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      hari: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+      teksTgl: function (x, H) { return x.t + '年' + x.b + '月' + x.d + '日 ' + H[x.obj.getDay()]; }
+    }
+  };
+
   var $ = function (id) { return document.getElementById(id); };
-  var langkah = 1, bayar = null, urut = [];
+  var q = new URLSearchParams(location.search);
+  if (q.get('zh') === '1') ZH_AKTIF = true;
+  var lang = q.get('lang') === 'zh' ? 'zh' : 'id', langDipilih = q.has('lang');
+  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) { lang = simpan === 'zh' ? 'zh' : 'id'; langDipilih = true; } } catch (e) {}
+  var L = T[lang];
+  var langkah = 1, bayar = null, urut = [], orangLagi = false;
 
   function api(body) {
     if (window.PRATINJAU) return new Promise(function (ok) { setTimeout(function () { ok(window.PRATINJAU(body)); }, 500); });
@@ -243,44 +373,92 @@
   function pesan(n, teks) { var el = $('pesan' + n); el.textContent = teks; el.classList.toggle('tampil', !!teks); if (teks) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   function muat(btn, ya) { btn.disabled = ya; btn.classList.toggle('memuat', ya); }
   function nilai(name) { var r = document.querySelector('input[name=' + name + ']:checked'); return r ? r.value : ''; }
+  function opsi(sel, label, list) {
+    var v = sel.value;
+    sel.innerHTML = '<option value="">' + label + '</option>' + list.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('');
+    sel.value = v;
+  }
+  function lynk() { return !!(bayar && bayar.jenis === 'lynk'); }
+  function paketZh() { return lynk() && /中文|mandarin|chinese/i.test(bayar.produk || ''); }
 
-  // isi pilihan tanggal & jam
-  function opsi(sel, label, list) { sel.innerHTML = '<option value="">' + label + '</option>' + list.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join(''); }
-  var dd = []; for (var i = 1; i <= 31; i++) dd.push([i, i]);
-  var yy = []; for (var y = new Date().getFullYear(); y >= 1920; y--) yy.push([y, y]);
-  var hh = []; for (var h = 0; h < 24; h++) hh.push([h, ('0' + h).slice(-2) + (h < 4 ? ' · dini hari' : h < 11 ? ' · pagi' : h < 15 ? ' · siang' : h < 18 ? ' · sore' : ' · malam')]);
-  var mm = []; for (var m = 0; m < 60; m++) mm.push([m, ('0' + m).slice(-2)]);
-  opsi($('tglHari'), 'Tgl', dd); opsi($('tglBulan'), 'Bulan', BULAN.map(function (b, i) { return [i + 1, b]; }));
-  opsi($('tglTahun'), 'Tahun', yy); opsi($('jamJam'), 'Jam', hh); opsi($('jamMenit'), 'Menit', mm);
+  // ---------- bahasa tampilan ----------
+  function terapkanBahasa() {
+    L = T[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh' : 'id';
+    document.title = lang === 'zh' ? '填写出生资料 · Bukan Ramalan' : 'Form Order Chart · Bukan Ramalan';
+    document.querySelectorAll('.bahasa-ui button').forEach(function (b) { b.classList.toggle('aktif', b.getAttribute('data-lang') === lang); });
+    document.querySelectorAll('[data-i]').forEach(function (el) { var v = L[el.getAttribute('data-i')]; if (typeof v === 'string') el.innerHTML = v; });
+    $('nama').placeholder = L.phNama; $('kota').placeholder = L.phKota; $('catatan').placeholder = L.phCatatan; $('sumberLain').placeholder = L.phLain;
+    $('ketOrang').textContent = orangLagi ? L.orangLagi : L.orang1;
+    var dd = []; for (var i = 1; i <= 31; i++) dd.push([i, i]);
+    var yy = []; for (var y = new Date().getFullYear(); y >= 1920; y--) yy.push([y, y]);
+    var hh = []; for (var h = 0; h < 24; h++) hh.push([h, ('0' + h).slice(-2) + L.waktu[h < 4 ? 0 : h < 11 ? 1 : h < 15 ? 2 : h < 18 ? 3 : 4]]);
+    var mm = []; for (var m = 0; m < 60; m++) mm.push([m, ('0' + m).slice(-2)]);
+    opsi($('tglHari'), L.phTgl[0], dd); opsi($('tglBulan'), L.phTgl[1], L.bulan.map(function (b, i) { return [i + 1, b]; }));
+    opsi($('tglTahun'), L.phTgl[2], yy); opsi($('jamJam'), L.phJam[0], hh); opsi($('jamMenit'), L.phJam[1], mm);
+    var s = $('sumber').value;
+    $('sumber').innerHTML = '<option value="">' + L.pilih + '</option>' + SUMBER.map(function (v, i) { return '<option value="' + esc(v) + '">' + esc(L.sumber[i]) + '</option>'; }).join('') +
+      '<option value="__lain">' + L.lainnya + '</option>';
+    $('sumber').value = s;
+    $('labelLangkah').textContent = L.langkah(langkah);
+    tulisHari(); aturBahasa(); aturKetTopik(); gambarInfoBayar();
+    if (langkah === 3) gambarTopik();
+    if (langkah === 4) ringkasan();
+  }
+  document.querySelectorAll('.bahasa-ui button').forEach(function (b) {
+    b.onclick = function () {
+      lang = b.getAttribute('data-lang'); langDipilih = true;
+      try { localStorage.setItem('br_lang', lang); } catch (e) {}
+      terapkanBahasa();
+    };
+  });
 
+  // ---------- tanggal & jam ----------
   function tanggal() {
     var d = +$('tglHari').value, b = +$('tglBulan').value, t = +$('tglTahun').value;
     if (!d || !b || !t) return null;
     var x = new Date(t, b - 1, d);
     return x.getMonth() === b - 1 ? { d: d, b: b, t: t, obj: x } : 'salah';
   }
-  function teksTanggal(x) { return HARI[x.obj.getDay()] + ', ' + x.d + ' ' + BULAN[x.b - 1] + ' ' + x.t; }
+  function teksTanggal(x) { return L.teksTgl(x, L.hari, L.bulan); }
   function teksJam() { var h = $('jamJam').value, m = $('jamMenit').value; return h === '' || m === '' ? '' : ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2); }
-  ['tglHari', 'tglBulan', 'tglTahun'].forEach(function (id) {
-    $(id).addEventListener('change', function () {
-      var x = tanggal();
-      $('hariTampil').innerHTML = x && x !== 'salah' ? 'Jadi: <b>' + teksTanggal(x) + '</b>' : x === 'salah' ? '<span style="color:var(--aksen)">Tanggal ini tidak ada, cek lagi ya.</span>' : 'Tahunya tanggal imlek aja? Tulis di catatan di langkah 4, nanti kami bantu cek.';
-    });
-  });
+  function tulisHari() {
+    var x = tanggal();
+    $('hariTampil').innerHTML = x && x !== 'salah' ? L.hariJadi + '<b>' + teksTanggal(x) + '</b>' : x === 'salah' ? '<span style="color:var(--aksen)">' + L.hariSalah + '</span>' : L.hariAwal;
+  }
+  ['tglHari', 'tglBulan', 'tglTahun'].forEach(function (id) { $(id).addEventListener('change', tulisHari); });
   document.querySelectorAll('input[name=yakin]').forEach(function (r) {
     r.addEventListener('change', function () { $('infoPerkiraan').classList.toggle('tersembunyi', nilai('yakin') !== 'Perkiraan'); });
   });
   $('sumber').addEventListener('change', function () { $('sumberLain').classList.toggle('tersembunyi', this.value !== '__lain'); });
 
-  // topik
+  // ---------- bahasa chart / ebook ----------
+  function adaEbook() { return !lynk() || bayar.ebook; }   // kode gratis / belum ketemu: anggap bisa ada ebook
+  function aturBahasa() {
+    var ebook = adaEbook();
+    // Tanpa ebook (chart saja): sebelum 中文 aktif tidak ada pilihan; setelah aktif pilih Indonesia / 中文 untuk bahasa chart.
+    $('blokBahasa').classList.toggle('tersembunyi', !ebook && !ZH_AKTIF);
+    $('pilZh').classList.toggle('tersembunyi', !ZH_AKTIF);
+    $('pilEn').classList.toggle('tersembunyi', !ebook);
+    $('pilihBahasa').classList.toggle('s3', ZH_AKTIF && ebook);
+    if (!ebook && nilai('bahasa') === 'English') document.querySelector('input[name=bahasa][value="Bahasa Indonesia"]').checked = true;
+    if (!ZH_AKTIF && nilai('bahasa') === '中文 (简体)') document.querySelector('input[name=bahasa][value="Bahasa Indonesia"]').checked = true;
+    $('judulBahasa').textContent = ebook ? L.judulBahasaEbook : L.judulBahasaChart;
+    $('bantuBahasa').textContent = !ZH_AKTIF ? L.bantuBahasa : ebook ? L.bantuBahasaZh : L.bantuBahasaChartZh;
+  }
+
+  // ---------- topik ----------
   function jmlTopik() { return bayar && bayar.jmlTopik ? bayar.jmlTopik : 1; }
+  function aturKetTopik() {
+    $('ketTopik').textContent = lynk() && bayar.paket && bayar.jmlTopik > 1 ? L.ketTopikN(bayar.jmlTopik) : L.ketTopik1(lynk());
+  }
   function gambarTopik() {
     var n = jmlTopik();
-    $('daftarTopik').innerHTML = TOPIK.map(function (t) {
+    $('daftarTopik').innerHTML = TOPIK.map(function (t, i) {
       var k = urut.indexOf(t);
       var kelas = k < 0 ? '' : k < n ? 'dipilih' : 'lewat';
-      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(t) + '</span></button>';
-    }).join('') + (urut.length > n ? '<div class="bantu">Topik bernomor abu-abu di luar paketmu, jadi tidak dibahas khusus.</div>' : '');
+      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + '</span></button>';
+    }).join('') + (urut.length > n ? '<div class="bantu">' + L.topikLewat + '</div>' : '');
     $('daftarTopik').querySelectorAll('button').forEach(function (b) {
       b.onclick = function () {
         var t = b.getAttribute('data-t'), k = urut.indexOf(t);
@@ -295,93 +473,101 @@
     langkah = n;
     document.querySelectorAll('.langkah').forEach(function (s) { s.classList.toggle('tersembunyi', +s.getAttribute('data-langkah') !== n); });
     document.querySelectorAll('.progres span').forEach(function (s, i) { s.classList.toggle('aktif', i < n); });
-    $('labelLangkah').textContent = 'Langkah ' + n + ' dari 4';
+    $('labelLangkah').textContent = L.langkah(n);
     if (n === 3) gambarTopik();
     if (n === 4) ringkasan();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-kembali]').forEach(function (b) { b.onclick = function () { tampil(langkah - 1); }; });
 
-  // LANGKAH 1: cek pembayaran
+  // ---------- LANGKAH 1: cek pembayaran ----------
+  var hasilCek = null;
+  function gambarInfoBayar() {
+    var r = hasilCek;
+    if (!r) { $('infoBayar').innerHTML = ''; return; }
+    if (r.jenis === 'lynk' && r.ditemukan && r.sisa === 0) $('infoBayar').innerHTML = '<div class="info merah">' + L.habis(r.qty) + '</div>';
+    else if (r.ditemukan && r.jenis === 'lynk')
+      $('infoBayar').innerHTML = '<div class="info hijau"><b>' + L.bayarOk + '</b><br>' + esc(r.produk) +
+        (r.paket ? L.nTopik(r.jmlTopik) : '') + (r.qty > 1 ? L.sisa(r.sisa, r.qty) : '') + '</div>';
+    else if (r.ditemukan) $('infoBayar').innerHTML = '<div class="info hijau"><b>' + L.kodeOk + '</b></div>';
+    else $('infoBayar').innerHTML = '<div class="info kuning">' + L.belumBayar + '</div>';
+  }
   $('lanjut1').onclick = function () {
     pesan(1, '');
     var id = $('orderId').value.trim(), email = $('email').value.trim();
-    if (id.replace(/[^a-z0-9]/gi, '').length < 6) return pesan(1, 'Isi Order ID dari email Lynk ya.');
-    if (!/^\S+@\S+\.\S+$/.test(email)) return pesan(1, 'Email belum benar.');
+    if (id.replace(/[^a-z0-9]/gi, '').length < 6) return pesan(1, L.e.order);
+    if (!/^\S+@\S+\.\S+$/.test(email)) return pesan(1, L.e.email);
     muat($('lanjut1'), true);
     api({ aksi: 'cekBayar', orderId: id }).then(function (r) {
       muat($('lanjut1'), false);
+      hasilCek = r || null;
       bayar = r && r.ditemukan ? r : null;
-      if (r && r.jenis === 'lynk' && r.ditemukan && r.sisa === 0) {
-        $('infoBayar').innerHTML = '<div class="info merah"><b>Order ID ini sudah dipakai untuk semua chart yang dibeli (' + r.qty + ').</b> Kalau mau ganti data yang sudah dikirim, pakai <a class="tautan" href="https://zenhelmina.github.io/order-help/" target="_blank" rel="noopener">Order Help</a> ya.</div>';
-        return;
+      // Paket 中文版: tampilan otomatis Mandarin (kalau pembeli belum memilih sendiri) dan bahasa 中文 dipilih.
+      if (paketZh()) {
+        if (!langDipilih) lang = 'zh';
+        if (ZH_AKTIF) document.querySelector('input[name=bahasa][value="中文 (简体)"]').checked = true;
+      } else if (lang === 'zh' && ZH_AKTIF && !$('pilZh').dataset.disentuh) {
+        document.querySelector('input[name=bahasa][value="中文 (简体)"]').checked = true;
       }
-      if (r && r.ditemukan && r.jenis === 'lynk') {
-        $('infoBayar').innerHTML = '<div class="info hijau"><b>Pembayaran ditemukan ✓</b><br>' + esc(r.produk) +
-          (r.paket ? ' · ' + r.jmlTopik + ' topik bedah khusus' : '') + (r.qty > 1 ? ' · sisa ' + r.sisa + ' dari ' + r.qty + ' chart' : '') + '</div>';
-      } else if (r && r.ditemukan) {
-        $('infoBayar').innerHTML = '<div class="info hijau"><b>Kode gratis ✓</b></div>';
-      } else {
-        $('infoBayar').innerHTML = '<div class="info kuning">Pembayaran untuk Order ID ini belum kelihatan. Kalau baru bayar, kadang perlu beberapa menit. Boleh lanjut isi, chart dikirim setelah pembayaran cocok.</div>';
-      }
-      $('ketTopik').textContent = bayar && bayar.jenis === 'lynk' && bayar.paket && bayar.jmlTopik > 1
-        ? 'Paketmu dapat ' + bayar.jmlTopik + ' topik. Ketuk ' + bayar.jmlTopik + ' topik sesuai urutan prioritas.'
-        : 'Ketuk sesuai urutan prioritas. Topik nomor 1 dibahas paling dalam' + (bayar && bayar.jenis === 'lynk' ? ' (paketmu 1 topik).' : '.');
-      $('blokBahasa').classList.toggle('tersembunyi', !!(bayar && bayar.jenis === 'lynk' && !bayar.ebook));
+      terapkanBahasa();
+      if (r && r.jenis === 'lynk' && r.ditemukan && r.sisa === 0) return;
       setTimeout(function () { tampil(2); }, bayar ? 700 : 1600);
-    }).catch(function () { muat($('lanjut1'), false); bayar = null; tampil(2); });
+    }).catch(function () { muat($('lanjut1'), false); bayar = null; hasilCek = null; terapkanBahasa(); tampil(2); });
   };
+  document.querySelectorAll('input[name=bahasa]').forEach(function (r) { r.addEventListener('change', function () { $('pilZh').dataset.disentuh = '1'; }); });
 
-  // LANGKAH 2
+  // ---------- LANGKAH 2 ----------
   $('lanjut2').onclick = function () {
     pesan(2, '');
     document.querySelectorAll('.salah-isi').forEach(function (e) { e.classList.remove('salah-isi'); });
     var x = tanggal(), kurang = null;
-    if (!$('nama').value.trim()) kurang = ['nama', 'Isi nama di chart.'];
-    else if (!nilai('gender')) kurang = [null, 'Pilih jenis kelamin.'];
-    else if (!x) kurang = ['tglHari', 'Lengkapi tanggal lahir.'];
-    else if (x === 'salah') kurang = ['tglHari', 'Tanggal lahir tidak ada di kalender, cek lagi ya.'];
-    else if (x.obj > new Date()) kurang = ['tglTahun', 'Tanggal lahir belum lewat, cek tahunnya ya.'];
-    else if (!teksJam()) kurang = ['jamJam', 'Lengkapi jam lahir (jam dan menit).'];
-    else if (!nilai('yakin')) kurang = [null, 'Pilih seberapa yakin dengan jam lahirnya.'];
-    else if (!$('kota').value.trim()) kurang = ['kota', 'Isi kota lahir.'];
-    else if (!$('negara').value.trim()) kurang = ['negara', 'Isi negara lahir.'];
+    if (!$('nama').value.trim()) kurang = ['nama', L.e.nama];
+    else if (!nilai('gender')) kurang = [null, L.e.gender];
+    else if (!x) kurang = ['tglHari', L.e.tgl];
+    else if (x === 'salah') kurang = ['tglHari', L.e.tglSalah];
+    else if (x.obj > new Date()) kurang = ['tglTahun', L.e.tglDepan];
+    else if (!teksJam()) kurang = ['jamJam', L.e.jam];
+    else if (!nilai('yakin')) kurang = [null, L.e.yakin];
+    else if (!$('kota').value.trim()) kurang = ['kota', L.e.kota];
+    else if (!$('negara').value.trim()) kurang = ['negara', L.e.negara];
     if (kurang) { if (kurang[0]) { $(kurang[0]).classList.add('salah-isi'); $(kurang[0]).focus(); } return pesan(2, kurang[1]); }
     tampil(3);
   };
 
-  // LANGKAH 3
+  // ---------- LANGKAH 3 ----------
   $('lanjut3').onclick = function () {
     pesan(3, '');
-    if (!urut.length) return pesan(3, 'Pilih minimal 1 topik.');
+    if (!urut.length) return pesan(3, L.e.topik);
     var n = jmlTopik();
-    if (bayar && bayar.jenis === 'lynk' && n > 1 && urut.length < n) return pesan(3, 'Paketmu dapat ' + n + ' topik. Pilih ' + n + ' topik sesuai urutan ya.');
+    if (lynk() && n > 1 && urut.length < n) return pesan(3, L.e.topikN(n));
     tampil(4);
   };
 
+  function labelBahasa(v) { return v === '中文 (简体)' ? '中文' : v === 'English' ? 'English' : 'Indonesia'; }
   function ringkasan() {
-    var x = tanggal(), n = jmlTopik();
-    var topik = urut.slice(0, Math.max(n, 1)).map(function (t, i) { return (i + 1) + '. ' + t; }).join('<br>');
+    var x = tanggal(), n = jmlTopik(), R = L.r;
+    if (!x || x === 'salah') return;
+    var topik = urut.slice(0, Math.max(n, 1)).map(function (t, i) { return (i + 1) + '. ' + esc(L.topik[TOPIK.indexOf(t)]); }).join('<br>');
     var baris = [
-      ['Nama', $('nama').value.trim()], ['Jenis kelamin', nilai('gender')],
-      ['Tanggal lahir', teksTanggal(x), 1], ['Jam lahir', teksJam() + ' (' + (nilai('yakin') === 'Perkiraan' ? 'perkiraan' : 'pasti') + ')', 1],
-      ['Tempat lahir', $('kota').value.trim() + ', ' + $('negara').value.trim(), 1], ['Topik', topik],
-      ['Bahasa ebook', $('blokBahasa').classList.contains('tersembunyi') ? '' : nilai('bahasa')],
-      ['Dikirim ke', $('email').value.trim()], ['Order ID', $('orderId').value.trim()],
+      [R.nama, esc($('nama').value.trim())], [R.gender, nilai('gender') === 'Perempuan' ? L.perempuan : L.lakilaki],
+      [R.tgl, teksTanggal(x), 1], [R.jam, teksJam() + ' (' + (nilai('yakin') === 'Perkiraan' ? R.kira : R.pasti) + ')', 1],
+      [R.tempat, esc($('kota').value.trim() + ', ' + $('negara').value.trim()), 1], [R.topik, topik],
+      [R.bahasa, $('blokBahasa').classList.contains('tersembunyi') ? '' : labelBahasa(nilai('bahasa'))],
+      [R.ke, esc($('email').value.trim())], [R.order, esc($('orderId').value.trim())],
     ];
     $('ringkas').innerHTML = baris.filter(function (b) { return b[1]; }).map(function (b) {
-      return '<div' + (b[2] ? ' class="penting"' : '') + '><dt>' + b[0] + '</dt><dd>' + (b[0] === 'Topik' ? b[1] : esc(b[1])) + '</dd></div>';
+      return '<div' + (b[2] ? ' class="penting"' : '') + '><dt>' + b[0] + '</dt><dd>' + b[1] + '</dd></div>';
     }).join('');
   }
 
-  // LANGKAH 4: kirim ke Google Form (tetap jadi sumber data sheet order), lalu pastikan masuk lewat cek status.
+  // ---------- LANGKAH 4: kirim ke Google Form (tetap jadi sumber data sheet order), lalu pastikan masuk lewat cek status ----------
   function jumlahBaris() {
     return api({ aksi: 'cek', email: $('email').value.trim(), orderId: $('orderId').value.trim() })
       .then(function (r) { return r && r.ditemukan ? r.order.length : 0; }).catch(function () { return -1; });
   }
   $('kirim').onclick = function () {
     pesan(4, '');
-    if (!$('setuju').checked) return pesan(4, 'Centang persetujuan dulu ya.');
+    if (!$('setuju').checked) return pesan(4, L.e.setuju);
     if ($('website').value) return;
     var x = tanggal(), f = new URLSearchParams();
     f.append(E.order, $('orderId').value.trim()); f.append(E.email, $('email').value.trim()); f.append(E.nama, $('nama').value.trim());
@@ -416,19 +602,16 @@
     }).then(function (hasil) {
       muat($('kirim'), false);
       selesai(hasil);
-    }).catch(function () { muat($('kirim'), false); pesan(4, 'Gagal terkirim. Cek koneksi lalu coba lagi ya.'); });
+    }).catch(function () { muat($('kirim'), false); pesan(4, L.e.gagal); });
   };
 
   function selesai(hasil) {
-    var nama = $('nama').value.trim(), email = $('email').value.trim(), perkiraan = nilai('yakin') === 'Perkiraan';
+    var nama = $('nama').value.trim(), email = esc($('email').value.trim()), perkiraan = nilai('yakin') === 'Perkiraan';
     $('wadahLangkah').classList.add('tersembunyi'); $('selesai').classList.remove('tersembunyi');
-    $('judulSelesai').textContent = hasil === 'masuk' ? 'Data ' + nama + ' sudah diterima' : 'Data sudah dikirim';
-    $('isiSelesai').innerHTML = (perkiraan
-      ? 'Karena jam lahirnya perkiraan, dalam beberapa menit kamu dapat email di <b>' + esc(email) + '</b> berisi panduan mencari jam yang paling pas. Setelah itu isi form ini lagi dengan jam tersebut dan pilih <b>Pasti</b>.'
-      : 'Chart Zi Wei Dou Shu dikirim ke <b>' + esc(email) + '</b> dalam ±10 menit. Cek juga folder Spam / Promosi ya.' +
-        (bayar && bayar.jenis === 'lynk' && bayar.ebook ? ' Ebook Life Blueprint menyusul dalam beberapa hari.' : '')) +
-      (hasil === 'masuk' ? '' : '<br><br><small>Kami belum bisa memastikan datanya sudah masuk. Kalau dalam 30 menit belum ada email, kabari lewat Order Help ya.</small>');
-    var lagi = bayar && bayar.jenis === 'lynk' && bayar.qty > 1 && bayar.sisa > 1;
+    $('judulSelesai').textContent = hasil === 'masuk' ? L.okNama(nama) : L.okUmum;
+    $('isiSelesai').innerHTML = (perkiraan ? L.okKira(email) : L.okChart(email) + (lynk() && bayar.ebook ? L.okEbook : '')) +
+      (hasil === 'masuk' ? '' : '<br><br><small>' + L.okRagu + '</small>');
+    var lagi = lynk() && bayar.qty > 1 && bayar.sisa > 1;
     $('aksiLagi').classList.toggle('tersembunyi', !lagi);
     if (lagi) bayar.sisa--;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -438,14 +621,14 @@
     ['tglHari', 'tglBulan', 'tglTahun', 'jamJam', 'jamMenit'].forEach(function (id) { $(id).value = ''; });
     $('negara').value = 'Indonesia'; $('setuju').checked = false; urut = [];
     document.querySelectorAll('input[name=gender], input[name=yakin]').forEach(function (r) { r.checked = false; });
-    $('infoPerkiraan').classList.add('tersembunyi'); $('ketOrang').textContent = 'Untuk orang berikutnya, Order ID dan email sama.';
+    $('infoPerkiraan').classList.add('tersembunyi'); orangLagi = true; $('ketOrang').textContent = L.orangLagi; tulisHari();
     $('selesai').classList.add('tersembunyi'); $('wadahLangkah').classList.remove('tersembunyi'); tampil(2);
   };
 
   // Order ID dari link (?id=...) diisi otomatis
-  var q = new URLSearchParams(location.search);
   if (q.get('id')) $('orderId').value = q.get('id');
   if (q.get('email')) $('email').value = q.get('email');
+  terapkanBahasa();
   tampil(1);
 })();
 </script>
