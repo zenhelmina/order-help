@@ -83,6 +83,9 @@
   .tersembunyi { display: none; }
   .hitung { text-align: right; font-size: 12px; color: var(--pudar); margin-top: 4px; }
   .madu { position: absolute; left: -9999px; }
+  .kotak-id { background: var(--kertas); border: 1px dashed var(--garis); border-radius: 12px; padding: 14px; margin-top: 8px; }
+  .tombol.garis .putar { border-color: var(--aksen-muda); border-top-color: var(--aksen); }
+  .pesan.ok { background: var(--hijau-muda); color: var(--hijau); }
 
   /* Selesai */
   .sukses { text-align: center; padding: 30px 20px; }
@@ -115,6 +118,13 @@
       <button class="tombol" type="submit" id="btnCek"><span class="putar"></span><span>Cek status</span></button>
       <div class="pesan" id="pesanCek" role="status"></div>
     </form>
+    <button class="tautan" type="button" id="bukaId" style="margin-top:6px">Nggak dapat email dari Lynk / lupa Order ID?</button>
+    <div id="blokId" class="kotak-id tersembunyi">
+      <p class="bantu" style="margin-top:0">Ketik email yang kamu pakai waktu bayar di Lynk. Kalau ada pembelian atas email itu, Order ID dan link form kami kirim ke email tersebut.</p>
+      <input id="emailId" type="email" inputmode="email" autocomplete="email" placeholder="email waktu bayar di Lynk">
+      <button class="tombol garis" type="button" id="btnId"><span class="putar"></span><span>Kirim Order ID ke email saya</span></button>
+      <div class="pesan" id="pesanId" role="status"></div>
+    </div>
     <div id="hasilCek"></div>
     <button class="tautan" type="button" id="lewati">Nggak punya Order ID? Langsung isi komplain</button>
   </section>
@@ -189,7 +199,8 @@
     return new Promise(function (ok, gagal) {
       if (window.PRATINJAU) return setTimeout(function () { ok(window.PRATINJAU[fn](arg1, arg2)); }, 600);
       if (diAppsScript) return google.script.run.withSuccessHandler(ok).withFailureHandler(gagal)[fn](arg1, arg2);
-      var body = fn === 'cekOrder' ? { aksi: 'cek', email: arg1, orderId: arg2 } : Object.assign({ aksi: 'kirim' }, arg1);
+      var body = fn === 'cekOrder' ? { aksi: 'cek', email: arg1, orderId: arg2 }
+        : fn === 'kirimUlangOrderId' ? { aksi: 'kirimId', email: arg1 } : Object.assign({ aksi: 'kirim' }, arg1);
       fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); }).then(ok).catch(gagal);
     });
@@ -241,6 +252,23 @@
     setTimeout(function () { $('kartuKomplain').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
   }
   $('lewati').onclick = function () { bukaKomplain(true); };
+
+  // Nggak dapat email Lynk: Order ID dikirim ke email pembeli, tidak pernah ditampilkan di layar.
+  $('bukaId').onclick = function () {
+    $('blokId').classList.toggle('tersembunyi');
+    if (!$('emailId').value) $('emailId').value = $('email').value.trim();
+    $('emailId').focus();
+  };
+  $('btnId').onclick = function () {
+    sembunyikan($('pesanId'));
+    var email = $('emailId').value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) return pesan($('pesanId'), 'Isi email waktu bayar di Lynk ya.');
+    muat($('btnId'), true);
+    panggil('kirimUlangOrderId', email).then(function (res) {
+      muat($('btnId'), false);
+      pesan($('pesanId'), res.pesan, res.ok ? 'ok' : 'salah');
+    }).catch(function () { muat($('btnId'), false); pesan($('pesanId'), 'Koneksi bermasalah. Coba lagi sebentar ya.'); });
+  };
 
   document.querySelectorAll('input[name=kategori]').forEach(function (r) {
     r.addEventListener('change', function () { $('blokKoreksi').classList.toggle('tersembunyi', r.value !== 'data_salah' || !r.checked); });
