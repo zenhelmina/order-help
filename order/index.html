@@ -299,7 +299,7 @@
       okNama: function (n) { return 'Data ' + n + ' sudah diterima'; }, okUmum: 'Data sudah dikirim',
       okKira: function (e) { return 'Karena jam lahirnya perkiraan, dalam beberapa menit kamu dapat email di <b>' + e + '</b> berisi panduan mencari jam yang paling pas. Setelah itu isi form ini lagi dengan jam tersebut dan pilih <b>Pasti</b>.'; },
       okChart: function (e) { return 'Chart Zi Wei Dou Shu dikirim ke <b>' + e + '</b> dalam ±10 menit. Cek juga folder Spam / Promosi ya.'; },
-      okEbook: ' Ebook Life Blueprint menyusul dalam beberapa hari.',
+      okEbook: ' Ebook Life Blueprint dikirim ke email yang sama paling lambat 7 hari.',
       okRagu: 'Kami belum bisa memastikan datanya sudah masuk. Kalau dalam 30 menit belum ada email, kabari lewat Order Help ya.',
       isiLagi: 'Isi untuk orang berikutnya',
       adaKendala: 'Ada kendala? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>',
@@ -359,7 +359,7 @@
       okNama: function (n) { return '已收到 ' + n + ' 的资料'; }, okUmum: '资料已提交',
       okKira: function (e) { return '因为出生时间是大概的，几分钟内您会在 <b>' + e + '</b> 收到一封邮件，教您找出最准的时辰。之后请用那个时间再填一次这个表单，并选择<b>确定</b>。'; },
       okChart: function (e) { return '紫微斗数命盘会在约 10 分钟内寄到 <b>' + e + '</b>。也请看看垃圾邮件 / 推广邮件文件夹。'; },
-      okEbook: '《Life Blueprint》电子书会在几天内寄出。',
+      okEbook: '《Life Blueprint》电子书会在 7 天内寄到同一个邮箱。',
       okRagu: '我们暂时无法确认资料已经收到。如果 30 分钟内还没收到邮件，请通过 Order Help 告诉我们。',
       isiLagi: '为下一位填写',
       adaKendala: '遇到问题？<a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>',
@@ -630,7 +630,7 @@
     var nama = $('nama').value.trim(), email = esc($('email').value.trim()), perkiraan = nilai('yakin') === 'Perkiraan';
     $('wadahLangkah').classList.add('tersembunyi'); $('selesai').classList.remove('tersembunyi');
     $('judulSelesai').textContent = hasil === 'masuk' ? L.okNama(nama) : L.okUmum;
-    $('isiSelesai').innerHTML = (perkiraan ? L.okKira(email) : L.okChart(email) + (lynk() && bayar.ebook ? (perluUpgrade() ? L.okUpgrade : L.okEbook) : '')) +
+    $('isiSelesai').innerHTML = (perkiraan ? L.okKira(email) : L.okChart(email) + ((lynk() && bayar.ebook) || (hasilCek && hasilCek.jenis === 'kode') ? (perluUpgrade() ? L.okUpgrade : L.okEbook) : '')) +
       (hasil === 'masuk' ? '' : '<br><br><small>' + L.okRagu + '</small>');
     var lagi = lynk() && bayar.qty > 1 && bayar.sisa > 1;
     $('aksiLagi').classList.toggle('tersembunyi', !lagi);
