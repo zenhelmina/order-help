@@ -234,7 +234,7 @@
   var HELP = 'https://zenhelmina.github.io/order-help/';
   // Pilihan ebook/chart 中文 baru ada di Google Form setelah Run tambahPertanyaanBahasa (rencana 1 Des 2026).
   // Ubah jadi true SETELAH pilihan "中文 (简体)" muncul di Google Form. Tes dulu dengan ?zh=1.
-  var ZH_AKTIF = false;
+  var ZH_AKTIF = true;
   // Pembeli paket biasa (Rp500rb) yang memilih ebook 中文 bayar selisih lewat produk Lynk "Upgrade ke 中文" (keputusan Cici 2026-11-29).
   // Isi link produknya di sini setelah dibuat Cici. Selama kosong, form hanya menyebut selisihnya tanpa link.
   var LINK_UPGRADE_ZH = 'https://lynk.id/zenhelmina/zqerm60xlr8g';
@@ -277,8 +277,8 @@
       bantuBahasaChartZh: 'Pilih 中文 kalau mau chart dan email dalam bahasa Mandarin.',
       upgradeZh: function (link) { return '<b>Ebook Mandarin (中文版) harganya Rp750.000</b>, sedangkan paketmu Life Blueprint Rp500.000. Kalau tetap mau Mandarin, bayar selisih ' + SELISIH_ZH +
         (link ? ' di <a class="tautan" href="' + link + '" target="_blank" rel="noopener">link upgrade ini</a>' : ' (caranya kami kabari lewat email)') +
-        ' pakai email yang sama. Chart tetap dikirim, ebook dikerjakan setelah selisihnya masuk. Atau pilih Indonesia / English tanpa tambahan biaya.'; },
-      okUpgrade: ' Karena memilih ebook Mandarin, ebook dikerjakan setelah selisih ' + 'Rp250.000' + ' masuk.',
+        ' pakai email yang sama. Chart dan ebook diproses otomatis setelah selisihnya masuk, tidak perlu isi form lagi. Atau pilih Indonesia / English tanpa tambahan biaya.'; },
+      okUpgrade: ' Karena memilih ebook Mandarin, chart dan ebook diproses setelah selisih ' + 'Rp250.000' + ' masuk.',
       s4h: 'Cek lagi sebelum kirim', s4k: 'Chart dihitung otomatis dari data ini. Salah tanggal atau jam = chart salah.',
       r: { nama: 'Nama', gender: 'Jenis kelamin', tgl: 'Tanggal lahir', jam: 'Jam lahir', tempat: 'Tempat lahir', topik: 'Topik',
            bahasa: 'Bahasa', ke: 'Dikirim ke', order: 'Order ID', pasti: 'pasti', kira: 'perkiraan' },
@@ -336,8 +336,8 @@
       bantuBahasaChartZh: '选择“中文”，命盘和邮件会用简体中文。',
       upgradeZh: function (link) { return '<b>中文版电子书的价格是 Rp750.000</b>，您购买的 Life Blueprint 配套是 Rp500.000。如果要中文版，请用同一个邮箱补付差价 ' + SELISIH_ZH +
         (link ? '（<a class="tautan" href="' + link + '" target="_blank" rel="noopener">升级链接</a>）' : '（付款方式会通过邮件通知您）') +
-        '。命盘照常寄出，电子书会在差价付清后开始制作。也可以改选印尼文 / English，不需额外付费。'; },
-      okUpgrade: '因为选择了中文版电子书，电子书会在补付 Rp250.000 差价后开始制作。',
+        '。差价付清后，命盘和电子书会自动处理，不需要再填表格。也可以改选印尼文 / English，不需额外付费。'; },
+      okUpgrade: '因为选择了中文版电子书，命盘和电子书会在补付 Rp250.000 差价后开始处理。',
       s4h: '提交前请再检查一遍', s4k: '命盘根据这些资料自动排出。日期或时间填错，命盘就会错。',
       r: { nama: '名字', gender: '性别', tgl: '出生日期', jam: '出生时间', tempat: '出生地', topik: '主题',
            bahasa: '语言', ke: '寄到', order: '订单编号', pasti: '确定', kira: '大概' },
