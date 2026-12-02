@@ -108,7 +108,7 @@
 <body>
 <div class="wadah">
   <div class="bahasa-ui" role="group" aria-label="Bahasa / 语言">
-    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button>
   </div>
   <header>
     <div class="merek">Bukan Ramalan</div>
@@ -214,6 +214,37 @@
       isiLagi: 'Isi untuk nama berikutnya',
       adaKendala: 'Ada kendala? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>'
     },
+    en: {
+      judul: 'Extra ebook topics', sub: 'For those who have received the Life Blueprint ebook and paid for Extra Topics on Lynk. We add the new chapters to your ebook.',
+      langkah: function (n) { return 'Step ' + n + ' of 3'; },
+      s1h: 'Your order & ebook', s1k: 'Your Order ID is in the Extra Topics payment email from Lynk.', lblOrder: 'Extra Topics Order ID',
+      bantuOrder: 'Didn’t get an email from Lynk? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Let us know via Order Help</a>.',
+      lblEmail: 'Email that received the ebook', bantuEmail: 'The full ebook with the new chapters is sent to this email.',
+      lblNama: 'Name on the ebook', phNama: 'e.g. Claire Minerva', bantuNama: 'Write it exactly as on the ebook cover, so we pick the right ebook.',
+      lanjut: 'Next', kembali: 'Back', kirim: 'Send',
+      bayarOk: 'Payment found ✓', nTopik: function (n) { return n + ' extra topic' + (n > 1 ? 's' : ''); },
+      perOrang: function (q) { return ' · for ' + q + ' people: fill in this form once for each name'; },
+      jmlRagu: 'The number of topics in your payment isn’t clear yet. You can still continue; our team will check before starting.',
+      belumBayar: 'We can’t see the payment for this Order ID yet. If you just paid, it can take a few minutes. You can keep filling in; the new chapters are written once the payment matches.',
+      tanpaEbook: 'We haven’t found an ebook sent to this email. Please use the email that <b>received</b> the Life Blueprint ebook. If it’s already correct, just continue.',
+      s2h: 'Which topics would you like to add?',
+      ketTopikN: function (n) { return 'You get ' + n + ' topic' + (n > 1 ? 's' : '') + '. Tap ' + n + ' in order of priority.'; },
+      ketTopikRagu: 'Tap in order of priority (maximum 3).',
+      topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents'], ulang: 'Reset order',
+      infoSudahAda: 'Choose topics that are <b>not yet</b> in your ebook. Topics already there will be skipped.',
+      topikLewat: 'Topics with grey numbers are beyond the number you paid for, so they won’t be written.',
+      s3h: 'Check before sending', s3k: 'New chapters are written from the chart in your ebook, then the full ebook is sent again.',
+      r: { order: 'Order ID', email: 'Sent to', nama: 'Name on the ebook', topik: 'New topics' },
+      setuju: 'The details above are correct, and the chosen topics are not yet in my ebook.',
+      e: { order: 'Please enter the Order ID from the Lynk email.', email: 'The email isn’t valid yet.', nama: 'Enter the name as on the ebook.',
+           topik: 'Choose at least 1 topic.', topikN: function (n) { return 'You get ' + n + ' topic' + (n > 1 ? 's' : '') + '. Please choose ' + n + '.'; },
+           setuju: 'Please tick the box first.', gagal: 'Sending failed. Check your connection and try again.' },
+      okJudul: 'Extra topics received', okUmum: 'Details sent',
+      okIsi: function (e) { return 'We are writing the new chapters, then the full ebook is sent to <b>' + e + '</b>. Please also check your Spam / Promotions folder.'; },
+      okRagu: 'We can’t confirm yet that your details came through. If you hear nothing within 1 day, contact us via Order Help.',
+      isiLagi: 'Fill in for the next name',
+      adaKendala: 'Having trouble? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>'
+    },
     zh: {
       judul: '电子书追加主题', sub: '适用于已经收到《Life Blueprint》电子书、并已在 Lynk 购买“追加主题”的您。新章节会加进您的电子书里。',
       langkah: function (n) { return '第 ' + n + ' 步，共 3 步'; },
@@ -249,8 +280,9 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var lang = q.get('lang') === 'zh' ? 'zh' : 'id';
-  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) lang = simpan === 'zh' ? 'zh' : 'id'; } catch (e) {}
+  var LANGS = ['id', 'en', 'zh'];
+  var lang = LANGS.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'id';
+  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) lang = LANGS.indexOf(simpan) >= 0 ? simpan : 'id'; } catch (e) {}
   var L = T[lang], langkah = 1, bayar = null, hasilCek = null, urut = [], terisiAwal = 0;
 
   function api(body) {
@@ -265,8 +297,8 @@
 
   function terapkanBahasa() {
     L = T[lang];
-    document.documentElement.lang = lang === 'zh' ? 'zh' : 'id';
-    document.title = lang === 'zh' ? '电子书追加主题 · Bukan Ramalan' : 'Topik Tambahan · Bukan Ramalan';
+    document.documentElement.lang = lang;
+    document.title = lang === 'zh' ? '电子书追加主题 · Bukan Ramalan' : lang === 'en' ? 'Extra Topics · Bukan Ramalan' : 'Topik Tambahan · Bukan Ramalan';
     document.querySelectorAll('.bahasa-ui button').forEach(function (b) { b.classList.toggle('aktif', b.getAttribute('data-lang') === lang); });
     document.querySelectorAll('[data-i]').forEach(function (el) { var v = L[el.getAttribute('data-i')]; if (typeof v === 'string') el.innerHTML = v; });
     $('nama').placeholder = L.phNama;
