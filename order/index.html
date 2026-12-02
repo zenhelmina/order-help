@@ -111,7 +111,7 @@
 <body>
 <div class="wadah">
   <div class="bahasa-ui" role="group" aria-label="Bahasa / 语言">
-    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button>
   </div>
   <header>
     <div class="merek">Bukan Ramalan</div>
@@ -245,7 +245,10 @@
     bahasa: 'entry.733811016', sumber: 'entry.954948167', setuju: 'entry.195474926' };
   // Nilai yang dikirim ke Google Form selalu teks Indonesia aslinya; label tampilan saja yang diterjemahkan.
   var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua'];
-  var SUMBER = ['Postingan / Reels Instagram @zenhelmina', 'Story Instagram', 'Konten khusus subscriber', 'Teman atau keluarga'];
+  var SUMBER = ['Iklan di Instagram (ada tulisan "Bersponsor")', 'Postingan / Reels Instagram @zenhelmina', 'Instagram @bukanramalan.id',
+    'Story Instagram', 'Konten khusus subscriber', 'Teman atau keluarga'];
+  // 2026-12-01: dua pilihan ini belum ada di Google Form, jadi dikirim sebagai jawaban "Lainnya" (teksnya tetap sama persis).
+  var SUMBER_LAIN = [SUMBER[0], SUMBER[2]];
 
   var T = {
     id: {
@@ -307,6 +310,67 @@
       hari: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
       teksTgl: function (x, H, B) { return H[x.obj.getDay()] + ', ' + x.d + ' ' + B[x.b - 1] + ' ' + x.t; }
     },
+    en: {
+      judul: 'Birth details form',
+      sub: 'Fill this in after paying on Lynk. Your Zi Wei Dou Shu chart is calculated automatically from these details, so please double-check before sending.',
+      langkah: function (n) { return 'Step ' + n + ' of 4'; },
+      s1h: 'Your order', s1k: 'Your Order ID is in the payment email from Lynk.', lblOrder: 'Order ID',
+      bantuOrder: 'Didn’t get an email from Lynk? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Request your Order ID here</a>.',
+      lblEmail: 'Email', bantuEmail: 'Your chart and ebook are sent to this email. Ideally the same email you paid with.',
+      lanjut: 'Next', kembali: 'Back', kirim: 'Send',
+      s2h: 'Birth details', orang1: 'For the person the chart is for.', orangLagi: 'For the next person, same Order ID and email.',
+      lblNama: 'Name on the chart', phNama: 'e.g. Yen Lyn', lblGender: 'Gender', perempuan: 'Female', lakilaki: 'Male',
+      lblTgl: 'Date of birth (Gregorian, as on the birth certificate)', phTgl: ['Day', 'Month', 'Year'], phJam: ['Hour', 'Minute'],
+      hariAwal: 'Only know the lunar date? Write it in the notes in step 4 and we will help check.',
+      hariJadi: 'That is: ', hariSalah: 'This date doesn’t exist, please check again.',
+      lblJam: 'Time of birth', bantuJam: 'Use 24-hour format: 3 pm = 15.',
+      waktu: [' · early morning', ' · morning', ' · midday', ' · afternoon', ' · evening'],
+      lblYakin: 'How sure are you about the birth time?', pasti: 'Certain', pastiK: 'From the birth certificate, records, or parents remember clearly',
+      kira: 'Estimate', kiraK: 'Only roughly, e.g. "around 2 o’clock"',
+      infoKira: 'That’s okay. After sending, you will get an email with a short guide to find the most likely time. The chart is made once the time is certain, because a 2-hour difference can change the chart.',
+      lblKota: 'City of birth', phKota: 'e.g. Medan', lblNegara: 'Country of birth',
+      s3h: 'Which areas would you like explored in depth?', topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents'], ulang: 'Reset order',
+      ketTopik1: function (lynk) { return 'Tap in order of priority. Topic number 1 is explored most deeply' + (lynk ? ' (your package has 1 topic).' : '.'); },
+      ketTopikN: function (n) { return 'Your package includes ' + n + ' topics. Tap ' + n + ' topics in order of priority.'; },
+      topikLewat: 'Topics with grey numbers are outside your package, so they are not covered in depth.',
+      judulBahasaEbook: 'Ebook language', judulBahasaChart: 'Chart language',
+      bantuBahasa: 'For packages that include an ebook. The chart and emails stay in Indonesian.',
+      bantuBahasaZh: 'Choose 中文 for the chart, emails and ebook in Chinese. Indonesia/English: the chart and emails are in Indonesian.',
+      bantuBahasaChartZh: 'Choose 中文 for the chart and emails in Chinese.',
+      upgradeZh: function (link) { return '<b>The Chinese ebook (中文版) is Rp750,000</b>, while your Life Blueprint package is Rp500,000. If you still want Chinese, pay the difference of ' + SELISIH_ZH +
+        (link ? ' via <a class="tautan" href="' + link + '" target="_blank" rel="noopener">this upgrade link</a>' : ' (we will email you how)') +
+        ' using the same email. Your chart and ebook are processed automatically once the difference is paid, no need to fill in the form again. Or choose Indonesia / English at no extra cost.'; },
+      okUpgrade: ' Because you chose the Chinese ebook, your chart and ebook are processed after the Rp250,000 difference is paid.',
+      s4h: 'Check before sending', s4k: 'The chart is calculated automatically from these details. Wrong date or time = wrong chart.',
+      r: { nama: 'Name', gender: 'Gender', tgl: 'Date of birth', jam: 'Time of birth', tempat: 'Place of birth', topik: 'Topics',
+           bahasa: 'Language', ke: 'Sent to', order: 'Order ID', pasti: 'certain', kira: 'estimate' },
+      lblIg: 'Instagram account <span class="ops">(optional)</span>', lblCatatan: 'Notes <span class="ops">(optional)</span>',
+      phCatatan: 'e.g. the lunar date is the 3rd day of the 4th month',
+      lblSumber: 'Where did you hear about this chart? <span class="ops">(optional)</span>',
+      sumber: ['Instagram ad (marked "Sponsored")', 'Instagram posts / Reels by @zenhelmina', 'Instagram @bukanramalan.id', 'Instagram Stories', 'Subscriber-only content', 'Friends or family'],
+      pilih: 'Choose', lainnya: 'Other', phLain: 'Where from?',
+      setuju: 'I agree that my birth details are used only to make this chart, and the details above are correct.',
+      e: { order: 'Please enter the Order ID from the Lynk email.', email: 'The email isn’t valid yet.', nama: 'Enter the name on the chart.', gender: 'Choose a gender.',
+           tgl: 'Complete the date of birth.', tglSalah: 'This date of birth isn’t on the calendar, please check again.', tglDepan: 'This date of birth hasn’t happened yet, please check the year.',
+           jam: 'Complete the time of birth (hour and minute).', yakin: 'Choose how sure you are about the birth time.', kota: 'Enter the city of birth.', negara: 'Enter the country of birth.',
+           topik: 'Choose at least 1 topic.', topikN: function (n) { return 'Your package includes ' + n + ' topics. Please choose ' + n + ' topics in order.'; },
+           setuju: 'Please tick the agreement first.', gagal: 'Sending failed. Check your connection and try again.' },
+      bayarOk: 'Payment found ✓', nTopik: function (n) { return ' · ' + n + ' deep-dive topic' + (n > 1 ? 's' : ''); },
+      sisa: function (s, q) { return ' · ' + s + ' of ' + q + ' charts left'; },
+      habis: function (q) { return '<b>This Order ID has been used for all the charts purchased (' + q + ').</b> To change details already sent, use <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>.'; },
+      kodeOk: 'Free code ✓',
+      belumBayar: 'We can’t see the payment for this Order ID yet. If you just paid, it can take a few minutes. You can keep filling in; the chart is sent once the payment matches.',
+      okNama: function (n) { return 'Details for ' + n + ' received'; }, okUmum: 'Details sent',
+      okKira: function (e) { return 'Because the birth time is an estimate, within a few minutes you will get an email at <b>' + e + '</b> with a guide to find the most likely time. Then fill in this form again with that time and choose <b>Certain</b>.'; },
+      okChart: function (e) { return 'Your Zi Wei Dou Shu chart is sent to <b>' + e + '</b> within about 10 minutes. Please also check your Spam / Promotions folder.'; },
+      okEbook: ' The Life Blueprint ebook is sent to the same email within 7 days.',
+      okRagu: 'We can’t confirm yet that your details came through. If there is no email within 30 minutes, let us know via Order Help.',
+      isiLagi: 'Fill in for the next person',
+      adaKendala: 'Having trouble? <a class="tautan" href="' + HELP + '" target="_blank" rel="noopener">Order Help</a>',
+      bulan: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      hari: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      teksTgl: function (x, H, B) { return H[x.obj.getDay()] + ', ' + x.d + ' ' + B[x.b - 1] + ' ' + x.t; }
+    },
     zh: {
       judul: '填写出生资料',
       sub: '在 Lynk 付款后填写。您的紫微斗数命盘会根据这些资料自动排出，提交前请再检查一遍。',
@@ -343,7 +407,7 @@
            bahasa: '语言', ke: '寄到', order: '订单编号', pasti: '确定', kira: '大概' },
       lblIg: 'Instagram 账号 <span class="ops">（选填）</span>', lblCatatan: '备注 <span class="ops">（选填）</span>',
       phCatatan: '例如：农历四月初三',
-      lblSumber: '您从哪里知道这个命盘？<span class="ops">（选填）</span>', sumber: ['Instagram @zenhelmina 的贴文 / Reels', 'Instagram 限时动态', '订阅者专属内容', '朋友或家人'],
+      lblSumber: '您从哪里知道这个命盘？<span class="ops">（选填）</span>', sumber: ['Instagram 广告（标有“赞助内容”）', 'Instagram @zenhelmina 的贴文 / Reels', 'Instagram @bukanramalan.id', 'Instagram 限时动态', '订阅者专属内容', '朋友或家人'],
       pilih: '请选择', lainnya: '其他', phLain: '从哪里？',
       setuju: '我同意出生资料只用于制作这份命盘，并确认以上资料正确。',
       e: { order: '请填写 Lynk 邮件里的订单编号。', email: '邮箱格式不正确。', nama: '请填写命盘上的名字。', gender: '请选择性别。',
@@ -372,8 +436,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
   if (q.get('zh') === '1') ZH_AKTIF = true;
-  var lang = q.get('lang') === 'zh' ? 'zh' : 'id', langDipilih = q.has('lang');
-  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) { lang = simpan === 'zh' ? 'zh' : 'id'; langDipilih = true; } } catch (e) {}
+  var LANGS = ['id', 'en', 'zh'];
+  var lang = LANGS.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'id', langDipilih = q.has('lang');
+  try { var simpan = localStorage.getItem('br_lang'); if (!q.has('lang') && simpan) { lang = LANGS.indexOf(simpan) >= 0 ? simpan : 'id'; langDipilih = true; } } catch (e) {}
   var L = T[lang];
   var langkah = 1, bayar = null, urut = [], orangLagi = false;
 
@@ -397,10 +462,11 @@
   // ---------- bahasa tampilan ----------
   function terapkanBahasa() {
     L = T[lang];
-    document.documentElement.lang = lang === 'zh' ? 'zh' : 'id';
-    document.title = lang === 'zh' ? '填写出生资料 · Bukan Ramalan' : 'Form Order Chart · Bukan Ramalan';
+    document.documentElement.lang = lang;
+    document.title = lang === 'zh' ? '填写出生资料 · Bukan Ramalan' : lang === 'en' ? 'Birth Details Form · Bukan Ramalan' : 'Form Order Chart · Bukan Ramalan';
     document.querySelectorAll('.bahasa-ui button').forEach(function (b) { b.classList.toggle('aktif', b.getAttribute('data-lang') === lang); });
     document.querySelectorAll('[data-i]').forEach(function (el) { var v = L[el.getAttribute('data-i')]; if (typeof v === 'string') el.innerHTML = v; });
+    $('orderId').placeholder = lang === 'en' ? '32 letters & numbers / ZWDS-FREE-…' : '32 huruf & angka / ZWDS-FREE-…';
     $('nama').placeholder = L.phNama; $('kota').placeholder = L.phKota; $('catatan').placeholder = L.phCatatan; $('sumberLain').placeholder = L.phLain;
     $('ketOrang').textContent = orangLagi ? L.orangLagi : L.orang1;
     var dd = []; for (var i = 1; i <= 31; i++) dd.push([i, i]);
@@ -520,6 +586,8 @@
       if (paketZh()) {
         if (!langDipilih) lang = 'zh';
         if (ZH_AKTIF) document.querySelector('input[name=bahasa][value="中文 (简体)"]').checked = true;
+      } else if (lang === 'en' && !$('pilZh').dataset.disentuh) {
+        document.querySelector('input[name=bahasa][value="English"]').checked = true;
       } else if (lang === 'zh' && ZH_AKTIF && !$('pilZh').dataset.disentuh) {
         document.querySelector('input[name=bahasa][value="中文 (简体)"]').checked = true;
       }
@@ -602,6 +670,7 @@
     if (!$('blokBahasa').classList.contains('tersembunyi')) f.append(E.bahasa, nilai('bahasa'));
     var s = $('sumber').value;
     if (s === '__lain' && $('sumberLain').value.trim()) { f.append(E.sumber, '__other_option__'); f.append(E.sumber + '.other_option_response', $('sumberLain').value.trim()); }
+    else if (SUMBER_LAIN.indexOf(s) >= 0) { f.append(E.sumber, '__other_option__'); f.append(E.sumber + '.other_option_response', s); }
     else if (s && s !== '__lain') f.append(E.sumber, s);
     f.append(E.setuju, 'Saya setuju data lahir dipakai hanya untuk membuat chart ini.');
     muat($('kirim'), true);
