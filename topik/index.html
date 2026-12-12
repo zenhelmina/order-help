@@ -180,7 +180,14 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfbyh-hZyqU4h4JcKYg-cCuAatfoYqGbPhPzmrfJplZN-9Zmw/formResponse';
   var HELP = 'https://zenhelmina.github.io/order-help/';
   var E = { order: 'entry.1611402904', email: 'entry.875777862', nama: 'entry.1798358541', topik: ['entry.657210921', 'entry.512419598', 'entry.2049177231'] };
-  var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua'];
+  var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua', 'Masa tua & ketenangan hidup', 'Peta anak'];
+  var TOPIK_LABEL_ID = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua', 'Masa tua & ketenangan hidup (disarankan untuk yang sudah memasuki usia pensiun)', 'Peta anak (disarankan untuk usia 15 tahun ke bawah)'];
+  var DESK = {
+    id: ['', '', '', '', 'Membahas sumber ketenangan batin, suasana rumah yang nyaman, hubungan dengan keluarga, kegiatan yang membuat hidup tetap bermakna, dan hal yang bisa disiapkan sejak sekarang.', 'Membahas bakat dan minat alaminya, gaya belajar, cara berkomunikasi dan mengungkapkan perasaan, kebutuhan emosi, pertemanan, dan saran bagi orang tua untuk mendampinginya. Isi form dengan data lahir anak.'],
+    en: ['', '', '', '', 'Covers sources of inner calm, a comfortable home, relationships with family, activities that keep life meaningful, and what you can prepare from now.', 'Covers natural talents and interests, learning style, how they communicate and express feelings, emotional needs, friendships, and tips for parents on how to support them. Fill in the form with the child\'s birth data.'],
+    zh: ['', '', '', '', '谈内心的安宁、舒适的居家氛围、与家人的关系、让生活继续有意义的活动，以及现在就可以开始准备的事。', '谈孩子天生的天赋与兴趣、学习方式、沟通与表达情绪的方式、情感需求、交友，以及父母如何陪伴。请填写孩子的出生资料。']
+  };
+  function dsk(i) { var d = (DESK[lang] || [])[i]; return d ? '<small style="display:block;font-weight:400;color:var(--pudar);margin-top:2px">' + esc(d) + '</small>' : ''; }
 
   var T = {
     id: {
@@ -199,7 +206,7 @@
       s2h: 'Topik apa yang mau ditambah?',
       ketTopikN: function (n) { return 'Kamu dapat ' + n + ' topik. Ketuk ' + n + ' topik sesuai urutan prioritas.'; },
       ketTopikRagu: 'Ketuk sesuai urutan prioritas (maksimal 3).',
-      topik: TOPIK, ulang: 'Ulang urutan',
+      topik: TOPIK_LABEL_ID, ulang: 'Ulang urutan',
       infoSudahAda: 'Pilih topik yang <b>belum ada</b> di ebook kamu. Topik yang sudah ada akan dilewati.',
       topikLewat: 'Topik bernomor abu-abu di luar jumlah yang kamu bayar, jadi tidak dikerjakan.',
       s3h: 'Cek lagi sebelum kirim', s3k: 'Bab baru ditulis khusus dari chart di ebook kamu, lalu ebook lengkapnya dikirim ulang.',
@@ -230,7 +237,7 @@
       s2h: 'Which topics would you like to add?',
       ketTopikN: function (n) { return 'You get ' + n + ' topic' + (n > 1 ? 's' : '') + '. Tap ' + n + ' in order of priority.'; },
       ketTopikRagu: 'Tap in order of priority (maximum 3).',
-      topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents'], ulang: 'Reset order',
+      topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents', 'Later years & peace of mind (recommended for those at retirement age)', 'Child\'s chart (recommended for ages 15 and under)'], ulang: 'Reset order',
       infoSudahAda: 'Choose topics that are <b>not yet</b> in your ebook. Topics already there will be skipped.',
       topikLewat: 'Topics with grey numbers are beyond the number you paid for, so they won’t be written.',
       s3h: 'Check before sending', s3k: 'New chapters are written from the chart in your ebook, then the full ebook is sent again.',
@@ -261,7 +268,7 @@
       s2h: '想追加哪些主题？',
       ketTopikN: function (n) { return '您可以追加 ' + n + ' 个主题，请按优先顺序点选 ' + n + ' 个。'; },
       ketTopikRagu: '请按优先顺序点选（最多 3 个）。',
-      topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系'], ulang: '重新排序',
+      topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系', '晚年与内心安定（建议已进入退休年龄者）', '孩子的命盘（建议15岁以下）'], ulang: '重新排序',
       infoSudahAda: '请选择电子书里<b>还没有</b>的主题。已经有的主题会被跳过。',
       topikLewat: '灰色编号的主题超出您购买的数量，不会写。',
       s3h: '提交前请再检查一遍', s3k: '新章节会根据您电子书里的命盘专门撰写，完成后重新寄出完整的电子书。',
@@ -327,7 +334,7 @@
     var n = jml() || 3;
     $('daftarTopik').innerHTML = TOPIK.map(function (t, i) {
       var k = urut.indexOf(t), kelas = k < 0 ? '' : k < n ? 'dipilih' : 'lewat';
-      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + '</span></button>';
+      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + dsk(i) + '</span></button>';
     }).join('') + (urut.length > n ? '<div class="bantu">' + L.topikLewat + '</div>' : '');
     $('daftarTopik').querySelectorAll('button').forEach(function (b) {
       b.onclick = function () { var t = b.getAttribute('data-t'), k = urut.indexOf(t); if (k >= 0) urut.splice(k, 1); else urut.push(t); gambarTopik(); };
