@@ -244,7 +244,14 @@
     ig: 'entry.714279922', catatan: 'entry.2115592320', topik: ['entry.2105498505', 'entry.1916324547', 'entry.1665575088', 'entry.1181293575'],
     bahasa: 'entry.733811016', sumber: 'entry.954948167', setuju: 'entry.195474926' };
   // Nilai yang dikirim ke Google Form selalu teks Indonesia aslinya; label tampilan saja yang diterjemahkan.
-  var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua'];
+  var TOPIK = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua', 'Masa tua & ketenangan hidup', 'Peta anak'];
+  var TOPIK_LABEL_ID = ['Karier & bidang pekerjaan yang cocok', 'Pasangan & kisah cinta', 'Hubungan dengan anak', 'Hubungan dengan orang tua', 'Masa tua & ketenangan hidup (disarankan untuk yang sudah memasuki usia pensiun)', 'Peta anak (disarankan untuk usia 15 tahun ke bawah)'];
+  var DESK = {
+    id: ['', '', '', '', 'Membahas sumber ketenangan batin, suasana rumah yang nyaman, hubungan dengan keluarga, kegiatan yang membuat hidup tetap bermakna, dan hal yang bisa disiapkan sejak sekarang.', 'Membahas bakat dan minat alaminya, gaya belajar, cara berkomunikasi dan mengungkapkan perasaan, kebutuhan emosi, pertemanan, dan saran bagi orang tua untuk mendampinginya. Isi form dengan data lahir anak.'],
+    en: ['', '', '', '', 'Covers sources of inner calm, a comfortable home, relationships with family, activities that keep life meaningful, and what you can prepare from now.', 'Covers natural talents and interests, learning style, how they communicate and express feelings, emotional needs, friendships, and tips for parents on how to support them. Fill in the form with the child\'s birth data.'],
+    zh: ['', '', '', '', '谈内心的安宁、舒适的居家氛围、与家人的关系、让生活继续有意义的活动，以及现在就可以开始准备的事。', '谈孩子天生的天赋与兴趣、学习方式、沟通与表达情绪的方式、情感需求、交友，以及父母如何陪伴。请填写孩子的出生资料。']
+  };
+  function dsk(i) { var d = (DESK[lang] || [])[i]; return d ? '<small style="display:block;font-weight:400;color:var(--pudar);margin-top:2px">' + esc(d) + '</small>' : ''; }
   var SUMBER = ['Iklan di Instagram (ada tulisan "Bersponsor")', 'Postingan / Reels Instagram @zenhelmina', 'Instagram @bukanramalan.id',
     'Story Instagram', 'Konten khusus subscriber', 'Teman atau keluarga'];
   // 2026-12-01: dua pilihan ini belum ada di Google Form, jadi dikirim sebagai jawaban "Lainnya" (teksnya tetap sama persis).
@@ -270,7 +277,7 @@
       kira: 'Perkiraan', kiraK: 'Cuma kira-kira, misalnya "sekitar jam 2"',
       infoKira: 'Nggak apa-apa. Setelah kirim, kamu dapat email berisi panduan singkat untuk mencari jam yang paling pas. Chart dibuat setelah jamnya pasti, karena beda 2 jam saja chart-nya bisa berubah.',
       lblKota: 'Kota lahir', phKota: 'contoh: Medan', lblNegara: 'Negara lahir',
-      s3h: 'Mau dibahas lebih dalam soal apa?', topik: TOPIK, ulang: 'Ulang urutan',
+      s3h: 'Mau dibahas lebih dalam soal apa?', topik: TOPIK_LABEL_ID, ulang: 'Ulang urutan',
       ketTopik1: function (lynk) { return 'Ketuk sesuai urutan prioritas. Topik nomor 1 dibahas paling dalam' + (lynk ? ' (paketmu 1 topik).' : '.'); },
       ketTopikN: function (n) { return 'Paketmu dapat ' + n + ' topik. Ketuk ' + n + ' topik sesuai urutan prioritas.'; },
       topikLewat: 'Topik bernomor abu-abu di luar paketmu, jadi tidak dibahas khusus.',
@@ -329,7 +336,7 @@
       kira: 'Estimate', kiraK: 'Only roughly, e.g. "around 2 o’clock"',
       infoKira: 'That’s okay. After sending, you will get an email with a short guide to find the most likely time. The chart is made once the time is certain, because a 2-hour difference can change the chart.',
       lblKota: 'City of birth', phKota: 'e.g. Medan', lblNegara: 'Country of birth',
-      s3h: 'Which areas would you like explored in depth?', topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents'], ulang: 'Reset order',
+      s3h: 'Which areas would you like explored in depth?', topik: ['Career & suitable fields of work', 'Partner & love life', 'Relationship with children', 'Relationship with parents', 'Later years & peace of mind (recommended for those at retirement age)', 'Child\'s chart (recommended for ages 15 and under)'], ulang: 'Reset order',
       ketTopik1: function (lynk) { return 'Tap in order of priority. Topic number 1 is explored most deeply' + (lynk ? ' (your package has 1 topic).' : '.'); },
       ketTopikN: function (n) { return 'Your package includes ' + n + ' topics. Tap ' + n + ' topics in order of priority.'; },
       topikLewat: 'Topics with grey numbers are outside your package, so they are not covered in depth.',
@@ -390,7 +397,7 @@
       kira: '大概', kiraK: '只是大约，例如“两点左右”',
       infoKira: '没关系。提交后您会收到一封邮件，里面有简单的方法帮您找出最准的时辰。时辰确定后才会排命盘，因为相差两个小时，命盘就可能不同。',
       lblKota: '出生城市', phKota: '例如：棉兰', lblNegara: '出生国家',
-      s3h: '想深入了解哪一方面？', topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系'], ulang: '重新排序',
+      s3h: '想深入了解哪一方面？', topik: ['事业与适合的工作领域', '伴侣与感情', '与孩子的关系', '与父母的关系', '晚年与内心安定（建议已进入退休年龄者）', '孩子的命盘（建议15岁以下）'], ulang: '重新排序',
       ketTopik1: function (lynk) { return '请按优先顺序点选。第 1 个主题分析得最深入' + (lynk ? '（您的配套含 1 个主题）。' : '。'); },
       ketTopikN: function (n) { return '您的配套含 ' + n + ' 个主题，请按优先顺序点选 ' + n + ' 个主题。'; },
       topikLewat: '灰色编号的主题不在您的配套内，不会专门分析。',
@@ -537,7 +544,7 @@
     $('daftarTopik').innerHTML = TOPIK.map(function (t, i) {
       var k = urut.indexOf(t);
       var kelas = k < 0 ? '' : k < n ? 'dipilih' : 'lewat';
-      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + '</span></button>';
+      return '<button type="button" class="' + kelas + '" data-t="' + esc(t) + '"><span class="no">' + (k < 0 ? '' : k + 1) + '</span><span>' + esc(L.topik[i]) + dsk(i) + '</span></button>';
     }).join('') + (urut.length > n ? '<div class="bantu">' + L.topikLewat + '</div>' : '');
     $('daftarTopik').querySelectorAll('button').forEach(function (b) {
       b.onclick = function () {
